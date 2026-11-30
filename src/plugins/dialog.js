@@ -1,6 +1,6 @@
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-import Swal from 'sweetalert2';
+import Swal from 'sweetalert2/dist/sweetalert2.esm.js';
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
@@ -263,11 +263,11 @@ const _show = (message, title, options = {}) => {
     /*----------------------------------------------------------------------------------------------------------------*/
 
     const dialogOptions = {
-        theme: 'bootstrap-5',
         heightAuto: false,
         width: 'min(800px, calc(100vw - 2rem))',
         customClass: {
-            popup: 'rounded-5 shadow bg-body',
+            popup: 'nyx-dialog shadow',
+            actions: 'gap-3',
             confirmButton: 'btn-outline theme-success',
         },
         buttonsStyling: false,
@@ -309,13 +309,13 @@ const _confirm = (message, title, options = {}) => {
     /*----------------------------------------------------------------------------------------------------------------*/
 
     const dialogOptions = {
-        theme: 'bootstrap-5',
         heightAuto: false,
         width: 'min(800px, calc(100vw - 2rem))',
         customClass: {
-            popup: 'rounded-5 shadow bg-body',
-            confirmButton: 'btn-outline theme-success me-2',
-            cancelButton: 'btn-solid theme-danger me-0',
+            popup: 'nyx-dialog shadow',
+            actions: 'gap-3',
+            confirmButton: 'btn-outline theme-success',
+            cancelButton: 'btn-solid theme-danger',
         },
         buttonsStyling: false,
         showCancelButton: true,
