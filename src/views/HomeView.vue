@@ -196,11 +196,11 @@ const openHelp = () => {
 
             <!-- *************************************************************************************************** -->
 
-            <template #home>
+            <template #home="{active}">
 
                 <!-- *********************************************************************************************** -->
 
-                <vue-particles class="position-absolute top-0 start-0 w-100 h-100 z-n1" :options="particles" :id="particlesId" v-if="configStore.globals.animateHomePage" />
+                <vue-particles class="position-absolute top-0 start-0 w-100 h-100 z-n1" :options="particles" :id="particlesId" v-if="configStore.globals.animateHomePage && active" />
 
                 <!-- *********************************************************************************************** -->
 
