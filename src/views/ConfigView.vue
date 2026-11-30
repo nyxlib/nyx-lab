@@ -132,7 +132,7 @@ onMounted(() => {
 
     <template v-if="state.indexMode">
 
-        <button class="btn btn-light" type="button" style="position: absolute; z-index: 999; top: 58px; right: 1rem;" @click="() => { state.indexMode = false; }">
+        <button class="btn-outline theme-secondary" type="button" style="position: absolute; z-index: 999; top: 58px; right: 1rem;" @click="() => { state.indexMode = false; }">
             <i class="bi bi-door-open"></i> Close addon index
         </button>
 
@@ -155,27 +155,27 @@ onMounted(() => {
             <tab-pane title="Nyx Lab">
 
                 <div class="row">
-                    <div class="col-lg-6">
+                    <div class="lg:col-6">
 
                         <!-- *************************************************************************************** -->
 
                         <div class="shadow-sm card mb-3">
-                            <div class="card-header">
+                            <div class="card-header d-block">
                                 <i class="bi bi-window"></i> Nyx Lab
                             </div>
                             <div class="card-body">
 
                                 <div class="row">
-                                    <div class="col-lg-6">
+                                    <div class="lg:col-6">
                                         <div class="mb-3">
                                             <label class="form-label" for="A4703928">Window title</label>
                                             <input class="form-control form-control-sm" type="text" name="windowTitle" placeholder="Window title" id="A4703928" v-model="configStore.globals.windowTitle" />
                                         </div>
                                     </div>
-                                    <div class="col-lg-6">
+                                    <div class="lg:col-6">
                                         <div class="mb-3">
                                             <label class="form-label" for="EDED8D84">Window theme</label>
-                                            <select class="form-select form-select-sm" name="windowTheme" id="EDED8D84" v-model="configStore.globals.windowTheme">
+                                            <select class="form-control form-control-sm" name="windowTheme" id="EDED8D84" v-model="configStore.globals.windowTheme">
                                                 <option value="light">Light</option>
                                                 <option value="dark">Dark</option>
                                             </select>
@@ -183,9 +183,11 @@ onMounted(() => {
                                     </div>
                                 </div>
 
-                                <div class="form-check form-switch mb-0">
-                                    <input class="form-check-input" type="checkbox" role="switch" id="E6CD96C0" v-model="configStore.globals.animateHomePage" />
-                                    <label class="form-check-label" for="E6CD96C0">Animate home page</label>
+                                <div class="form-field mb-0">
+                                    <div class="switch">
+                                        <input type="checkbox" role="switch" id="E6CD96C0" v-model="configStore.globals.animateHomePage" />
+                                    </div>
+                                    <label class="mb-0" for="E6CD96C0">Animate home page</label>
                                 </div>
 
                             </div>
@@ -194,7 +196,7 @@ onMounted(() => {
                         <!-- *************************************************************************************** -->
 
                         <div class="shadow-sm card mb-3">
-                            <div class="card-header">
+                            <div class="card-header d-block">
                                 <i class="bi bi-hdd-stack"></i> Servers
                             </div>
                             <div class="card-body">
@@ -203,44 +205,50 @@ onMounted(() => {
                                     <label class="form-label" for="F3AB1470">MQTT Broker URL<!-- ********************************** --></label>
                                     <div class="input-group input-group-sm">
                                         <input class="form-control form-control-sm" type="text" name="mqttURL" placeholder="Server URL, e.g. ws://localhost:8080/" autocomplete="url" id="F3AB1470" v-model="configStore.globals.mqttURL" />
-                                        <button class="btn btn-primary" type="button" :disabled="!configStore.globals.mqttURL?.trim()" @click="checkMQTTConnection()">
+                                        <button class="btn-solid theme-primary" type="button" :disabled="!configStore.globals.mqttURL?.trim()" @click="checkMQTTConnection()">
                                             <i class="bi bi-broadcast"></i> Check
                                         </button>
                                     </div>
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label" for="FCF446F6">Nyx-Stream Server URL<sup class="text-secondary">opt</sup></label>
+                                    <label class="form-label" for="FCF446F6">Nyx-Stream Server URL<sup class="fg-secondary">opt</sup></label>
                                     <div class="input-group input-group-sm">
                                         <input class="form-control form-control-sm" type="text" name="nssURL" placeholder="Server URL, e.g. ws://localhost:9999/" autocomplete="url" id="FCF446F6" v-model="configStore.globals.nssURL" />
-                                        <button class="btn btn-primary" type="button" :disabled="!configStore.globals.nssURL?.trim()" @click="checkNSSConnection()">
+                                        <button class="btn-solid theme-primary" type="button" :disabled="!configStore.globals.nssURL?.trim()" @click="checkNSSConnection()">
                                             <i class="bi bi-broadcast"></i> Check
                                         </button>
                                     </div>
                                 </div>
 
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="md:col-6">
                                         <div class="mb-3">
-                                            <label class="form-label" for="A45F11A0">Username<sup class="text-secondary">opt</sup></label>
+                                            <label class="form-label" for="A45F11A0">Username<sup class="fg-secondary">opt</sup></label>
                                             <input class="form-control form-control-sm" type="text" name="mqttUsername" placeholder="Username" autocomplete="username" :disabled="configStore.globals.askMQTTUsername" x-xxxxxxxx-xxxxxx id="A45F11A0" v-model="configStore.globals.mqttUsername" />
                                         </div>
-                                        <div class="mb-3 mb-md-0">
-                                            <div class="form-check form-switch">
-                                                <input class="form-check-input" type="checkbox" role="switch" id="ECC6E4FD" v-model="configStore.globals.askMQTTUsername">
-                                                <label class="form-check-label" for="ECC6E4FD">Always ask username</label>
+                                        <div class="mb-3 md:mb-0">
+                                            <div class="form-field">
+                                                <div class="switch">
+                                                    <input type="checkbox" role="switch" id="ECC6E4FD" v-model="configStore.globals.askMQTTUsername">
+                                                </div>
+                                                <label class="mb-0" for="ECC6E4FD">Always ask username</label>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="md:col-6">
                                         <div class="mb-3">
-                                            <label class="form-label" for="A4245C17">Password<sup class="text-secondary">opt</sup></label>
-                                            <input class="form-control form-control-sm" type="password" name="mqttPassword" placeholder="Password" autocomplete="current-password" :disabled="configStore.globals.askMQTTPassword" v-password-toggle id="A4245C17" v-model="configStore.globals.mqttPassword" />
+                                            <label class="form-label" for="A4245C17">Password<sup class="fg-secondary">opt</sup></label>
+                                            <div class="form-control form-control-sm form-adorn">
+                                                <input class="form-ghost" type="password" name="mqttPassword" placeholder="Password" autocomplete="current-password" :disabled="configStore.globals.askMQTTPassword" v-password-toggle id="A4245C17" v-model="configStore.globals.mqttPassword" />
+                                            </div>
                                         </div>
-                                        <div class="mb-0 mb-md-0">
-                                            <div class="form-check form-switch">
-                                                <input class="form-check-input" type="checkbox" role="switch" id="A6DE57C2" v-model="configStore.globals.askMQTTPassword">
-                                                <label class="form-check-label" for="A6DE57C2">Always ask password</label>
+                                        <div class="mb-0 md:mb-0">
+                                            <div class="form-field">
+                                                <div class="switch">
+                                                    <input type="checkbox" role="switch" id="A6DE57C2" v-model="configStore.globals.askMQTTPassword">
+                                                </div>
+                                                <label class="mb-0" for="A6DE57C2">Always ask password</label>
                                             </div>
                                         </div>
                                     </div>
@@ -256,12 +264,12 @@ onMounted(() => {
                         <!-- *************************************************************************************** -->
 
                     </div>
-                    <div class="col-lg-6">
+                    <div class="lg:col-6">
 
                         <!-- *************************************************************************************** -->
 
                         <div class="shadow-sm card mb-3">
-                            <div class="card-header">
+                            <div class="card-header d-block">
                                 <i class="bi bi-bank"></i> License
                             </div>
                             <div class="card-body">
@@ -274,27 +282,27 @@ onMounted(() => {
                         <!-- *************************************************************************************** -->
 
                         <div class="shadow-sm card mb-3">
-                            <div class="card-header">
+                            <div class="card-header d-block">
                                 <i class="bi bi-lightning-charge"></i> Powered by
                             </div>
                             <div class="card-body">
                                 <div class="row g-3">
 
-                                    <div class="col-12 col-sm-4 text-center">
+                                    <div class="col-12 sm:col-4 text-center">
                                         <a href="https://lpsc.in2p3.fr/" target="_blank" rel="noopener">
                                             <img class="logo-on-light img-fluid" src="@/assets/logo_lpsc.svg" alt="LPSC" style="max-height: 65px;" />
                                             <img class="logo-on-dark img-fluid" src="@/assets/logo_lpsc_dark.svg" alt="LPSC" style="max-height: 65px;" />
                                         </a>
                                     </div>
 
-                                    <div class="col-12 col-sm-4 text-center">
+                                    <div class="col-12 sm:col-4 text-center">
                                         <a href="https://www.in2p3.cnrs.fr/" target="_blank" rel="noopener">
                                             <img class="logo-on-light img-fluid" src="@/assets/logo_in2p3.svg" alt="IN2P3" style="max-height: 65px;" />
                                             <img class="logo-on-dark img-fluid" src="@/assets/logo_in2p3_dark.svg" alt="IN2P3" style="max-height: 65px;" />
                                         </a>
                                     </div>
 
-                                    <div class="col-12 col-sm-4 text-center">
+                                    <div class="col-12 sm:col-4 text-center">
                                         <a href="https://www.univ-grenoble-alpes.fr/" target="_blank" rel="noopener">
                                             <img class="logo-on-light img-fluid" src="@/assets/logo_uga.svg" alt="UGA" style="max-height: 65px;" />
                                             <img class="logo-on-dark img-fluid" src="@/assets/logo_uga_dark.svg" alt="UGA" style="max-height: 65px;" />
@@ -343,12 +351,12 @@ onMounted(() => {
             <tab-pane title="Nyx" @shown="state.showNyx = true">
 
                 <div class="row">
-                    <div class="col-lg-6">
+                    <div class="lg:col-6">
 
                         <nyx-topology class="shadow-sm mb-3" v-if="state.showNyx" />
 
                     </div>
-                    <div class="col-lg-6">
+                    <div class="lg:col-6">
 
                         <nyx-variables class="shadow-sm mb-3" v-if="state.showNyx" />
 
@@ -385,23 +393,23 @@ onMounted(() => {
 
     <teleport to="#nyx_toolbar">
 
-        <button class="btn btn-sm btn-outline-primary me-2" type="button" style="width: 100px;" @click="configStore.new()">
+        <button class="btn-sm btn-outline theme-primary me-2" type="button" style="width: 100px;" @click="configStore.new()">
             <i class="bi bi-plus-lg"></i> New
         </button>
 
-        <button class="btn btn-sm btn-outline-primary me-2" type="button" style="width: 100px;" @click="configStore.import()">
+        <button class="btn-sm btn-outline theme-primary me-2" type="button" style="width: 100px;" @click="configStore.import()">
             <i class="bi bi-upload"></i> Import
         </button>
 
-        <button class="btn btn-sm btn-outline-primary me-3" type="button" style="width: 100px;" @click="configStore.export()">
+        <button class="btn-sm btn-outline theme-primary me-3" type="button" style="width: 100px;" @click="configStore.export()">
             <i class="bi bi-download"></i> Export
         </button>
 
-        <button class="btn btn-sm btn-outline-warning me-2" :class="{'pulse-btn': configStore.modified}" type="button" style="width: 150px;" :disabled="!configStore.modified" @click="configStore.rollback()">
+        <button class="btn-sm btn-outline theme-warning me-2" :class="{'pulse-btn': configStore.modified}" type="button" style="width: 150px;" :disabled="!configStore.modified" @click="configStore.rollback()">
             <i class="bi bi-x-lg"></i> Rollback changes
         </button>
 
-        <button class="btn btn-sm btn-outline-success me-0" :class="{'pulse-btn': configStore.modified}" type="button" style="width: 150px;" :disabled="!configStore.modified" @click="configStore.persist()">
+        <button class="btn-sm btn-outline theme-success me-0" :class="{'pulse-btn': configStore.modified}" type="button" style="width: 150px;" :disabled="!configStore.modified" @click="configStore.persist()">
             <i class="bi bi-check-lg"></i> Persist changes
         </button>
 
