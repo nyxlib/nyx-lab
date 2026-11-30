@@ -136,24 +136,24 @@ onMounted(getFilenames);
     <!-- *********************************************************************************************************** -->
 
     <div class="card">
-        <div class="card-header px-3 py-2">
+        <div class="card-header d-block px-5 py-3">
             Cache
             [
-            <button class="btn btn-xs btn-primary me-1" type="button" @click="getFilenames()">
+            <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="getFilenames()">
                 <i class="bi bi-recycle"></i>
                 Reload cache
             </button>
-            <button class="btn btn-xs btn-danger me-0" type="button" @click="delFilenames()">
+            <button class="btn-xs btn-solid theme-danger me-0" type="button" @click="delFilenames()">
                 <i class="bi bi-trash2"></i>
                 Flush cache
             </button>
             ]
         </div>
-        <div class="card-body px-3 py-2">
+        <div class="card-body px-5 py-3">
 
             <!-- *************************************************************************************************** -->
 
-            <div class="input-group mb-2">
+            <div class="input-group mb-3">
                 <span class="input-group-text">
                     <i class="bi bi-funnel"></i>
                     Filter
@@ -175,18 +175,18 @@ onMounted(getFilenames);
                     <tbody>
                     <tr v-for="filename in filteredFilenames" :key="filename.path">
                         <td>
-                            <a class="btn btn-sm btn-link" :href="`https://addons.nyxlib.org/repo${filename.path}`" target="_blank">
+                            <a class="btn-sm btn-link" :href="`https://addons.nyxlib.org/repo${filename.path}`" target="_blank">
                                 addon:/{{ filename.path }}
                             </a>
                         </td>
                         <td>
-                            <a class="btn btn-sm btn-link" :href="`https://addons.nyxlib.org/repo${filename.path}`" target="_blank">
+                            <a class="btn-sm btn-link" :href="`https://addons.nyxlib.org/repo${filename.path}`" target="_blank">
                                 {{ formatSize(filename.size) }}
                             </a>
                         </td>
                         <td>
-                            <button class="btn btn-sm btn-link" type="button" @click="delFilename(filename.path)">
-                                <i class="bi bi-trash2 text-danger"></i>
+                            <button class="btn-sm btn-link" type="button" @click="delFilename(filename.path)">
+                                <i class="bi bi-trash2 fg-danger"></i>
                             </button>
                         </td>
                     </tr>
