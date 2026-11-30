@@ -28,6 +28,10 @@ const GIT_RELEASE = __GIT_RELEASE__;
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
+const particlesId = uuid.v4();
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+
 const mqtt = inject('mqtt');
 const nyx = inject('nyx');
 const nss = inject('nss');
@@ -186,7 +190,7 @@ const openHelp = () => {
     <!-- DASHBOARD                                                                                                   -->
     <!-- *********************************************************************************************************** -->
 
-    <div class="d-flex flex-column h-100 w-100 p-3">
+    <div class="d-flex flex-column h-100 w-100 p-5">
 
         <nyx-dashboard :show-devices="configStore.globals.showNyxInterfaces" @connect="connect" @disconnect="disconnect">
 
@@ -196,46 +200,46 @@ const openHelp = () => {
 
                 <!-- *********************************************************************************************** -->
 
-                <vue-particles class="position-absolute top-0 start-0 w-100 h-100 z-n1" :options="particles" :id="uuid.v4()" v-if="configStore.globals.animateHomePage" />
+                <vue-particles class="position-absolute top-0 start-0 w-100 h-100 z-n1" :options="particles" :id="particlesId" v-if="configStore.globals.animateHomePage" />
 
                 <!-- *********************************************************************************************** -->
 
-                <div class="row w-50 my-5">
+                <div class="row w-50 my-12">
 
                     <!-- ******************************************************************************************* -->
 
                     <div class="md:col-3 d-flex flex-column align-items-center">
-                        <button class="btn-outline theme-secondary mb-2" type="button" style="width: 75px; height: 75px; border-radius: 40px;" @click="newConfig()">
+                        <button class="btn-outline theme-secondary mb-3" type="button" style="width: 75px; height: 75px; border-radius: 40px;" @click="newConfig()">
                             <i class="bi bi-plus-lg" style="font-size: 40px;"></i>
                         </button>
-                        <span class="text-center mb-2">New workspace</span>
+                        <span class="text-center mb-3">New workspace</span>
                     </div>
 
                     <!-- ******************************************************************************************* -->
 
                     <div class="md:col-3 d-flex flex-column align-items-center">
-                        <button class="btn-outline theme-secondary mb-2" type="button" style="width: 70px; height: 70px; border-radius: 35px;" @click="openConfig()">
+                        <button class="btn-outline theme-secondary mb-3" type="button" style="width: 70px; height: 70px; border-radius: 35px;" @click="openConfig()">
                             <i class="bi bi-upload" style="font-size: 35px;"></i>
                         </button>
-                        <span class="text-center mb-2">Import workspace</span>
+                        <span class="text-center mb-3">Import workspace</span>
                     </div>
 
                     <!-- ******************************************************************************************* -->
 
                     <div class="md:col-3 d-flex flex-column align-items-center">
-                        <button class="btn-outline theme-secondary mb-2" type="button" style="width: 70px; height: 70px; border-radius: 35px;" @click="saveConfig()">
+                        <button class="btn-outline theme-secondary mb-3" type="button" style="width: 70px; height: 70px; border-radius: 35px;" @click="saveConfig()">
                             <i class="bi bi-download" style="font-size: 35px;"></i>
                         </button>
-                        <span class="text-center mb-2">Export workspace</span>
+                        <span class="text-center mb-3">Export workspace</span>
                     </div>
 
                     <!-- ******************************************************************************************* -->
 
                     <div class="md:col-3 d-flex flex-column align-items-center">
-                        <button class="btn-outline theme-secondary mb-2" type="button" style="width: 70px; height: 70px; border-radius: 35px;" @click="openHelp()">
+                        <button class="btn-outline theme-secondary mb-3" type="button" style="width: 70px; height: 70px; border-radius: 35px;" @click="openHelp()">
                             <i class="bi bi-book" style="font-size: 35px;"></i>
                         </button>
-                        <span class="text-center mb-2">Documentation</span>
+                        <span class="text-center mb-3">Documentation</span>
                     </div>
 
                     <!-- ******************************************************************************************* -->
@@ -266,7 +270,7 @@ const openHelp = () => {
 
             <template #panels v-if="configStore.globals.showUserInterfaces">
 
-                <tab-pane class="pt-3" :title="panel.title" v-for="panel in panels" :key="panel.id" @shown="enableBLOBsAndStreams(panel.id, true)" @hidden="enableBLOBsAndStreams(panel.id, false)">
+                <tab-pane class="pt-5" :title="panel.title" v-for="panel in panels" :key="panel.id" @shown="enableBLOBsAndStreams(panel.id, true)" @hidden="enableBLOBsAndStreams(panel.id, false)">
 
                     <panel-grid :panel="panel" v-if="panel.id === state.currentPanelId" />
 
@@ -292,7 +296,7 @@ const openHelp = () => {
 
     <teleport to="#nyx_toolbar" v-if="configStore.modified && !state.currentPanelId">
 
-        <button class="btn-sm btn-outline theme-warning me-2" :class="{'pulse-btn': configStore.modified}" type="button" style="width: 150px;" @click="configStore.rollback()">
+        <button class="btn-sm btn-outline theme-warning me-3" :class="{'pulse-btn': configStore.modified}" type="button" style="width: 150px;" @click="configStore.rollback()">
             <i class="bi bi-x-lg"></i> Rollback changes
         </button>
 
