@@ -268,7 +268,7 @@ const _show = (message, title, options = {}) => {
         width: 'min(800px, calc(100vw - 2rem))',
         customClass: {
             popup: 'rounded-5 shadow bg-body',
-            confirmButton: 'btn btn-outline theme-success',
+            confirmButton: 'btn-outline theme-success',
         },
         buttonsStyling: false,
         icon: options.icon,
@@ -314,8 +314,8 @@ const _confirm = (message, title, options = {}) => {
         width: 'min(800px, calc(100vw - 2rem))',
         customClass: {
             popup: 'rounded-5 shadow bg-body',
-            confirmButton: 'btn btn-outline theme-success me-2',
-            cancelButton: 'btn btn-solid theme-danger me-0',
+            confirmButton: 'btn-outline theme-success me-2',
+            cancelButton: 'btn-solid theme-danger me-0',
         },
         buttonsStyling: false,
         showCancelButton: true,
