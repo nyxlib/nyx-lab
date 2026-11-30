@@ -98,7 +98,24 @@ const getSeriesId = (i) => `${props.variables1[i]} / ${props.variables2[i]} / ${
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-const getCssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const getCssColor = (name) => {
+
+    /*----------------------------------------------------------------------------------------------------------------*/
+
+    const color = getComputedStyle(plotEl.value).getPropertyValue(name).trim();
+
+    /*----------------------------------------------------------------------------------------------------------------*/
+
+    const [r, g, b, a = 1] = color.slice(11, -1).split(/[\s/]+/).map(Number);
+
+    const rgb = [r, g, b].map((v) => Math.round(Math.max(0, Math.min(1, v)) * 255));
+
+    /*----------------------------------------------------------------------------------------------------------------*/
+
+    return `rgba(${rgb.join(', ')}, ${a})`;
+
+    /*----------------------------------------------------------------------------------------------------------------*/
+};
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
@@ -115,9 +132,11 @@ const getAxisOption = (name, minKey, maxKey) => {
 
     /*----------------------------------------------------------------------------------------------------------------*/
 
-    const textColor = getCssVar('--bs-body-color');
+    const textColor = getCssColor('color');
 
-    const borderColor = getCssVar('--bs-border-color');
+    const borderColor = getCssColor('border-top-color');
+
+    const fontFamily = getComputedStyle(plotEl.value).fontFamily;
 
     /*----------------------------------------------------------------------------------------------------------------*/
 
@@ -126,11 +145,11 @@ const getAxisOption = (name, minKey, maxKey) => {
         name: name,
         nameTextStyle: {
             color: textColor,
-            fontFamily: 'var(--bs-body-font-family)',
+            fontFamily: fontFamily,
         },
         axisLabel: {
             color: textColor,
-            fontFamily: 'var(--bs-body-font-family)',
+            fontFamily: fontFamily,
         },
         axisLine: {
             lineStyle: {
@@ -648,8 +667,22 @@ onBeforeUnmount(() => {
 
     <!-- *********************************************************************************************************** -->
 
-    <div class="h-100 w-100" ref="plotEl"></div>
+    <div class="nyx-scatter-3d h-100 w-100" ref="plotEl"></div>
 
     <!-- *********************************************************************************************************** -->
 
 </template>
+
+
+<style scoped>
+/*--------------------------------------------------------------------------------------------------------------------*/
+
+.nyx-scatter-3d {
+
+    color: color(from var(--bs-fg-body) srgb r g b);
+
+    border-color: color(from var(--bs-border-color) srgb r g b);
+}
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+</style>
