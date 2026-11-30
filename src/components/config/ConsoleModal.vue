@@ -3,7 +3,7 @@
 
 import {ref, onMounted, onBeforeUnmount} from 'vue';
 
-import {Modal} from 'bootstrap';
+import {Dialog} from 'bootstrap';
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* VARIABLES                                                                                                          */
@@ -52,7 +52,7 @@ defineExpose({
 
 onMounted(() => {
 
-    modalInstance = Modal.getOrCreateInstance(modalEl.value);
+    modalInstance = Dialog.getOrCreateInstance(modalEl.value);
 });
 
 /*--------------------------------------------------------------------------------------------------------------------*/
@@ -73,36 +73,32 @@ onBeforeUnmount(() => {
 
         <!-- ******************************************************************************************************* -->
 
-        <div class="modal" tabindex="-1" ref="modalEl">
-            <div class="modal-dialog modal-dialog-centered modal-lg">
-                <div class="modal-content">
+        <dialog class="dialog dialog-lg" data-bs-theme="dark" ref="modalEl">
 
-                    <!-- ******************************************************************************************* -->
+            <!-- ******************************************************************************************* -->
 
-                    <div class="modal-header px-3 py-2">
+            <div class="dialog-header px-5 py-3">
 
-                        <h5 class="modal-title">
-                            <i class="bi bi bi-card-text"></i>
-                            Addon console
-                        </h5>
+                <h5 class="dialog-title">
+                    <i class="bi bi bi-card-text"></i>
+                    Addon console
+                </h5>
 
-                        <button class="btn-close" type="button" data-bs-dismiss="modal"></button>
+                <button class="btn-close" type="button" data-bs-dismiss="dialog"></button>
 
-                    </div>
-
-                    <!-- ******************************************************************************************* -->
-
-                    <div class="modal-body text-light bg-dark px-3 py-2">
-
-                        <pre class="font-monospace overflow-y-scroll" style="min-height: 30vh; max-height: 80vh;"><code v-for="line in lines" :key="line">{{ `${line.trim()}\n` }}</code></pre>
-
-                    </div>
-
-                    <!-- ******************************************************************************************* -->
-
-                </div>
             </div>
-        </div>
+
+            <!-- ******************************************************************************************* -->
+
+            <div class="dialog-body fg-body bg-body px-5 py-3">
+
+                <pre class="font-monospace overflow-y-scroll" style="min-height: 30vh; max-height: 80vh;"><code v-for="line in lines" :key="line">{{ `${line.trim()}\n` }}</code></pre>
+
+            </div>
+
+            <!-- ******************************************************************************************* -->
+
+        </dialog>
 
         <!-- ******************************************************************************************************* -->
 
