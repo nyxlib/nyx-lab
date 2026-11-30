@@ -237,9 +237,7 @@ onMounted(() => {
                                     <div class="md:col-6 form-group">
                                         <div class="form-field">
                                             <label class="form-label" for="A4245C17">Password<sup class="fg-secondary">opt</sup></label>
-                                            <div class="form-control form-control-sm form-adorn">
-                                                <input class="form-ghost" type="password" name="mqttPassword" placeholder="Password" autocomplete="current-password" :disabled="configStore.globals.askMQTTPassword" v-password-toggle id="A4245C17" v-model="configStore.globals.mqttPassword" />
-                                            </div>
+                                            <input class="form-control form-control-sm" type="password" name="mqttPassword" placeholder="Password" autocomplete="current-password" :disabled="configStore.globals.askMQTTPassword" v-password-toggle id="A4245C17" v-model="configStore.globals.mqttPassword" />
                                         </div>
                                         <div class="form-field">
                                             <div class="switch">
@@ -270,7 +268,7 @@ onMounted(() => {
                             </div>
                             <div class="card-body">
 
-                                <div class="overflow-y-scroll" style="height: 500px;" ref="licenseRef"></div>
+                                <div class="overflow-y-scroll" style="height: 480px;" ref="licenseRef"></div>
 
                             </div>
                         </div>
