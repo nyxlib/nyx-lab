@@ -109,86 +109,92 @@ const userDashboardEnabled = (userDashboard) => {
     <!-- *********************************************************************************************************** -->
 
     <div class="card">
-        <div class="d-flex card-header justify-content-between">
+        <div class="card-header flex-row justify-content-between gap-3">
             <div>
                 <i class="bi bi-grid-1x2"></i> Dashboards
                 [
-                    <button class="btn btn-xs btn-primary me-0" type="button" @click="userDashboardAppend()">
+                    <button class="btn-xs btn-solid theme-primary me-0" type="button" @click="userDashboardAppend()">
                         <i class="bi bi-plus-lg"></i>
                         Add
                     </button>
                 ]
             </div>
             <div>
-                <div class="form-check form-switch">
-                    <input class="form-check-input" type="checkbox" role="switch" id="A925CE04" v-model="configStore.globals.showNyxInterfaces">
-                    <label class="form-check-label" for="A925CE04">Show Nyx interfaces</label>
+                <div class="form-field">
+                    <div class="switch">
+                        <input type="checkbox" role="switch" id="A925CE04" v-model="configStore.globals.showNyxInterfaces">
+                    </div>
+                    <label for="A925CE04">Show Nyx interfaces</label>
                 </div>
-                <div class="form-check form-switch">
-                    <input class="form-check-input" type="checkbox" role="switch" id="ABE1DE12" v-model="configStore.globals.showUserInterfaces">
-                    <label class="form-check-label" for="ABE1DE12">Show user dashboards</label>
+                <div class="form-field">
+                    <div class="switch">
+                        <input type="checkbox" role="switch" id="ABE1DE12" v-model="configStore.globals.showUserInterfaces">
+                    </div>
+                    <label for="ABE1DE12">Show user dashboards</label>
                 </div>
             </div>
         </div>
-        <div class="card-body px-3 py-2">
+        <div class="card-body px-5 py-3">
 
             <!-- *************************************************************************************************** -->
 
-            <table class="table table-sm table-striped">
+            <div class="table-responsive">
+                <table class="table table-sm table-striped">
 
-                <!-- *********************************************************************************************** -->
+                    <!-- ******************************************************************************************* -->
 
-                <thead>
-                    <tr>
-                        <th class="text-center" style="width: 110px;">
-                            Tools
-                        </th>
-                        <th class="text-center" style="width: auto;">
-                            Title
-                        </th>
-                        <th class="text-center" style="width: 105px;">
-                            Locked
-                        </th>
-                        <th class="text-center" style="width: 105px;">
-                            Enabled
-                        </th>
-                        <th class="text-center" style="width: 060px;">
-                            Status
-                        </th>
-                    </tr>
-                </thead>
-
-                <!-- *********************************************************************************************** -->
-
-                <draggable tag="tbody" handle=".drag-handle" item-key="id" v-model="sortedInterfacePanels" @end="onDragEnd">
-                    <template #item="{element: userDashboard}">
-                        <tr :key="userDashboard.id">
-                            <td class="text-center">
-                                <i class="bi bi-list drag-handle" style="cursor: grab;"></i>
-                                <button class="btn btn-sm btn-link" type="button" @click="userDashboardZombie(userDashboard)">
-                                    <i class="bi bi-trash2 text-danger" v-if="!userDashboard.zombie"></i>
-                                    <i class="bi bi-recycle text-primary" v-if="userDashboard.zombie"></i>
-                                </button>
-                            </td>
-                            <td class="text-start">
-                                <input :class="['form-control', 'form-control-sm', {'text-decoration-line-through': userDashboard.zombie}]" type="text" v-model="userDashboard.title" />
-                            </td>
-                            <td class="text-center">
-                                <button :class="['btn', 'btn-sm', {'btn-warning': !userDashboard.zombie && userDashboard.locked, 'btn-outline-warning': !userDashboard.zombie && !userDashboard.locked, 'btn-secondary': userDashboard.zombie && userDashboard.locked, 'btn-outline-secondary': userDashboard.zombie && !userDashboard.locked}]" type="button" @click="userDashboardLocked(userDashboard)">Locked</button>
-                            </td>
-                            <td class="text-center">
-                                <button :class="['btn', 'btn-sm', {'btn-success': !userDashboard.zombie && userDashboard.enabled, 'btn-outline-success': !userDashboard.zombie && !userDashboard.enabled, 'btn-secondary': userDashboard.zombie && userDashboard.enabled, 'btn-outline-secondary': userDashboard.zombie && !userDashboard.enabled}]" type="button" @click="userDashboardEnabled(userDashboard)">Enabled</button>
-                            </td>
-                            <td class="text-center">
-                                <i :class="['bi', 'bi-circle-fill', 'btn', 'btn-sm', 'btn-text', {'text-success': (enabled && userDashboard.enabled && userDashboard.title), 'text-secondary': !(enabled && userDashboard.enabled && userDashboard.title)}]"></i>
-                            </td>
+                    <thead>
+                        <tr>
+                            <th class="text-center" style="width: 110px;">
+                                Tools
+                            </th>
+                            <th class="text-center" style="width: auto;">
+                                Title
+                            </th>
+                            <th class="text-center" style="width: 105px;">
+                                Locked
+                            </th>
+                            <th class="text-center" style="width: 105px;">
+                                Enabled
+                            </th>
+                            <th class="text-center" style="width: 060px;">
+                                Status
+                            </th>
                         </tr>
-                    </template>
-                </draggable>
+                    </thead>
 
-                <!-- *********************************************************************************************** -->
+                    <!-- ******************************************************************************************* -->
 
-            </table>
+                    <draggable tag="tbody" handle=".drag-handle" item-key="id" v-model="sortedInterfacePanels" @end="onDragEnd">
+                        <template #item="{element: userDashboard}">
+                            <tr :key="userDashboard.id">
+                                <td class="text-center">
+                                    <i class="bi bi-list drag-handle" style="cursor: grab;"></i>
+                                    <button class="btn-sm btn-link" type="button" @click="userDashboardZombie(userDashboard)">
+                                        <i class="bi bi-trash2 fg-danger" v-if="!userDashboard.zombie"></i>
+                                        <i class="bi bi-recycle fg-primary" v-if="userDashboard.zombie"></i>
+                                    </button>
+                                </td>
+                                <td class="text-start">
+                                    <input :class="['form-control', 'form-control-sm', {'text-decoration-line-through': userDashboard.zombie}]" type="text" v-model="userDashboard.title" />
+                                </td>
+                                <td class="text-center">
+                                    <button :class="['btn-sm', {'btn-solid theme-warning': !userDashboard.zombie && userDashboard.locked, 'btn-outline theme-warning': !userDashboard.zombie && !userDashboard.locked, 'btn-solid theme-secondary': userDashboard.zombie && userDashboard.locked, 'btn-outline theme-secondary': userDashboard.zombie && !userDashboard.locked}]" type="button" @click="userDashboardLocked(userDashboard)">Locked</button>
+                                </td>
+                                <td class="text-center">
+                                    <button :class="['btn-sm', {'btn-solid theme-success': !userDashboard.zombie && userDashboard.enabled, 'btn-outline theme-success': !userDashboard.zombie && !userDashboard.enabled, 'btn-solid theme-secondary': userDashboard.zombie && userDashboard.enabled, 'btn-outline theme-secondary': userDashboard.zombie && !userDashboard.enabled}]" type="button" @click="userDashboardEnabled(userDashboard)">Enabled</button>
+                                </td>
+                                <td class="text-center">
+                                    <i :class="['bi', 'bi-circle-fill', 'btn-sm', 'btn-text', {'fg-success': (enabled && userDashboard.enabled && userDashboard.title), 'fg-secondary': !(enabled && userDashboard.enabled && userDashboard.title)}]"></i>
+                                </td>
+                            </tr>
+                        </template>
+                    </draggable>
+
+                    <!-- ******************************************************************************************* -->
+
+                </table>
+            </div>
 
             <!-- *************************************************************************************************** -->
 
