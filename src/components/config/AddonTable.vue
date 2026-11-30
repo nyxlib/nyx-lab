@@ -4,8 +4,6 @@
 
 import {ref, watch, inject, onMounted, onBeforeUnmount} from 'vue';
 
-import Multiselect from '@vueform/multiselect';
-
 import draggable from 'vuedraggable';
 
 import * as uuid from 'uuid';
@@ -219,22 +217,22 @@ onBeforeUnmount(() => {
     <!-- *********************************************************************************************************** -->
 
     <div class="card">
-        <div class="card-header px-3 py-2">
+        <div class="card-header d-block px-3 py-2">
             Addons
             [
-            <button class="btn btn-xs btn-primary me-1" type="button" @click="addonAppend()">
+            <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="addonAppend()">
                 <i class="bi bi-plus-lg"></i>
                 Add addon
             </button>
-            <button class="btn btn-xs btn-primary me-1" type="button" @click="pageAppend()">
+            <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="pageAppend()">
                 <i class="bi bi-plus-lg"></i>
                 Add page
             </button>
-            <button class="btn btn-xs btn-primary me-1" type="button" @click="addonSearch()">
+            <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="addonSearch()">
                 <i class="bi bi-search"></i>
                 Search
             </button>
-            <button class="btn btn-xs btn-primary me-0" type="button" @click="showConsole()">
+            <button class="btn-xs btn-solid theme-primary me-0" type="button" @click="showConsole()">
                 <i class="bi bi bi-card-text"></i>
                 Console
             </button>
@@ -279,9 +277,9 @@ onBeforeUnmount(() => {
                             <tr :key="addon.id">
                                 <td class="text-center">
                                     <i class="bi bi-list drag-handle" style="cursor: grab;"></i>
-                                    <button class="btn btn-sm btn-link" type="button" @click="addonZombie(addon)">
-                                        <i class="bi bi-trash2 text-danger" v-if="!addon.zombie"></i>
-                                        <i class="bi bi-recycle text-primary" v-if="addon.zombie"></i>
+                                    <button class="btn-sm btn-link" type="button" @click="addonZombie(addon)">
+                                        <i class="bi bi-trash2 fg-danger" v-if="!addon.zombie"></i>
+                                        <i class="bi bi-recycle fg-primary" v-if="addon.zombie"></i>
                                     </button>
                                 </td>
                                 <td class="text-start">
@@ -291,13 +289,13 @@ onBeforeUnmount(() => {
                                     <input :class="['form-control', 'form-control-sm', {'text-decoration-line-through': addon.zombie}]" type="text" :disabled="addon.type === 'addon'" v-model="addon.title" />
                                 </td>
                                 <td class="text-start">
-                                    <multiselect :options="Object.keys(icons)" :searchable="true" :limit="100" append-to="body" :disabled="addon.type === 'addon'" v-model="addon.icon"></multiselect>
+                                    <combobox :searchable="true" :options="Object.keys(icons)" :disabled="addon.type === 'addon'" v-model="addon.icon"></combobox>
                                 </td>
                                 <td class="text-center">
-                                    <button :class="['btn', 'btn-sm', {'btn-success': !addon.zombie && addon.enabled, 'btn-outline-success': !addon.zombie && !addon.enabled, 'btn-secondary': addon.zombie && addon.enabled, 'btn-outline-secondary': addon.zombie && !addon.enabled}]" type="button" @click="addonEnabled(addon)">Enabled</button>
+                                    <button :class="['btn-sm', {'btn-solid theme-success': !addon.zombie && addon.enabled, 'btn-outline theme-success': !addon.zombie && !addon.enabled, 'btn-solid theme-secondary': addon.zombie && addon.enabled, 'btn-outline theme-secondary': addon.zombie && !addon.enabled}]" type="button" @click="addonEnabled(addon)">Enabled</button>
                                 </td>
                                 <td class="text-center">
-                                    <i :class="['bi', 'bi-circle-fill', 'btn', 'btn-sm', 'btn-text', {'text-success': (addon.type === 'addon' && addon.started) || (addon.type === 'page' && addon.enabled && addon.url), 'text-secondary': !((addon.type === 'addon' && addon.started) || (addon.type === 'page' && addon.enabled && addon.url))}]"></i>
+                                    <i :class="['bi', 'bi-circle-fill', 'btn-sm', 'btn-text', {'fg-success': (addon.type === 'addon' && addon.started) || (addon.type === 'page' && addon.enabled && addon.url), 'fg-secondary': !((addon.type === 'addon' && addon.started) || (addon.type === 'page' && addon.enabled && addon.url))}]"></i>
                                 </td>
                             </tr>
                         </template>
