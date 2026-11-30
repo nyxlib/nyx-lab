@@ -93,12 +93,12 @@ onMounted(() => {
     <!-- BOOL                                                                                                        -->
     <!-- *********************************************************************************************************** -->
 
-    <div class="row mb-2" v-if="props.type.toLowerCase() === 'boolean'">
-        <label class="col-sm-3 col-form-label" :for="uid">
+    <div class="row mb-3" v-if="props.type.toLowerCase() === 'boolean'">
+        <label class="sm:col-3 col-form-label" :for="uid">
             {{ props.label }}
         </label>
-        <div class="col-sm-9">
-            <select class="form-select form-select-sm"
+        <div class="sm:col-9">
+            <select class="form-control form-control-sm"
                     :value="String(valueRef) === 'true' ? 'true' : 'false'"
                     :id="uid"
                     @change="(e) => {
@@ -117,11 +117,11 @@ onMounted(() => {
     <!-- NUMBER                                                                                                      -->
     <!-- *********************************************************************************************************** -->
 
-    <div class="row mb-2" v-if="props.type.toLowerCase() === 'number'">
-        <label class="col-sm-3 col-form-label" :for="uid">
+    <div class="row mb-3" v-if="props.type.toLowerCase() === 'number'">
+        <label class="sm:col-3 col-form-label" :for="uid">
             {{ props.label }}
         </label>
-        <div class="col-sm-9">
+        <div class="sm:col-9">
             <input class="form-control form-control-sm" type="number"
                    :value="valueRef"
                    :min="Number.isFinite(props.min) ? props.min : undefined"
@@ -141,11 +141,11 @@ onMounted(() => {
     <!-- STRING                                                                                                      -->
     <!-- *********************************************************************************************************** -->
 
-    <div class="row mb-2" v-if="props.type.toLowerCase() === 'string'">
-        <label class="col-sm-3 col-form-label" :for="uid">
+    <div class="row mb-3" v-if="props.type.toLowerCase() === 'string'">
+        <label class="sm:col-3 col-form-label" :for="uid">
             {{ props.label }}
         </label>
-        <div class="col-sm-9">
+        <div class="sm:col-9">
             <input class="form-control form-control-sm" type="text"
                    :value="valueRef"
                    :id="uid"
