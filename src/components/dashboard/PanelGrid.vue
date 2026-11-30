@@ -291,19 +291,19 @@ onBeforeUnmount(() => {
 
     <teleport to="#nyx_toolbar">
 
-        <button class="btn btn-sm btn-outline theme-primary me-2" type="button" :disabled="!nyxStore.isConnected" @click="canvasEl.show()">
+        <button class="btn-sm btn-outline theme-primary me-3" type="button" :disabled="!nyxStore.isConnected" @click="canvasEl.show()">
             <i class="bi bi-list"></i>
         </button>
 
-        <button class="btn btn-sm btn-outline theme-primary me-3" type="button" :disabled="!nyxStore.isConnected || panel.locked" @click="newEditWidget()">
+        <button class="btn-sm btn-outline theme-primary me-5" type="button" :disabled="!nyxStore.isConnected || panel.locked" @click="newEditWidget()">
             <i class="bi bi-plus-lg"></i> New widget
         </button>
 
-        <button class="btn btn-sm btn-outline theme-warning me-2" :class="{'pulse-btn': configStore.modified}" type="button" style="width: 150px;" :disabled="!configStore.modified" @click="configStore.rollback()">
+        <button class="btn-sm btn-outline theme-warning me-3" :class="{'pulse-btn': configStore.modified}" type="button" style="width: 150px;" :disabled="!configStore.modified" @click="configStore.rollback()">
             <i class="bi bi-x-lg"></i> Rollback changes
         </button>
 
-        <button class="btn btn-sm btn-outline theme-success me-0" :class="{'pulse-btn': configStore.modified}" type="button" style="width: 150px;" :disabled="!configStore.modified" @click="configStore.persist()">
+        <button class="btn-sm btn-outline theme-success me-0" :class="{'pulse-btn': configStore.modified}" type="button" style="width: 150px;" :disabled="!configStore.modified" @click="configStore.persist()">
             <i class="bi bi-check-lg"></i> Persist changes
         </button>
 
