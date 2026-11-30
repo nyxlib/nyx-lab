@@ -204,8 +204,8 @@ const openHelp = () => {
 
                     <!-- ******************************************************************************************* -->
 
-                    <div class="col-md-3 d-flex flex-column align-items-center">
-                        <button class="btn btn-outline-secondary d-flex align-items-center justify-content-center mb-2" type="button" style="width: 75px; height: 75px; border-radius: 40px;" @click="newConfig()">
+                    <div class="md:col-3 d-flex flex-column align-items-center">
+                        <button class="btn-outline theme-secondary mb-2" type="button" style="width: 75px; height: 75px; border-radius: 40px;" @click="newConfig()">
                             <i class="bi bi-plus-lg" style="font-size: 40px;"></i>
                         </button>
                         <span class="text-center mb-2">New workspace</span>
@@ -213,8 +213,8 @@ const openHelp = () => {
 
                     <!-- ******************************************************************************************* -->
 
-                    <div class="col-md-3 d-flex flex-column align-items-center">
-                        <button class="btn btn-outline-secondary d-flex align-items-center justify-content-center mb-2" type="button" style="width: 70px; height: 70px; border-radius: 35px;" @click="openConfig()">
+                    <div class="md:col-3 d-flex flex-column align-items-center">
+                        <button class="btn-outline theme-secondary mb-2" type="button" style="width: 70px; height: 70px; border-radius: 35px;" @click="openConfig()">
                             <i class="bi bi-upload" style="font-size: 35px;"></i>
                         </button>
                         <span class="text-center mb-2">Import workspace</span>
@@ -222,8 +222,8 @@ const openHelp = () => {
 
                     <!-- ******************************************************************************************* -->
 
-                    <div class="col-md-3 d-flex flex-column align-items-center">
-                        <button class="btn btn-outline-secondary d-flex align-items-center justify-content-center mb-2" type="button" style="width: 70px; height: 70px; border-radius: 35px;" @click="saveConfig()">
+                    <div class="md:col-3 d-flex flex-column align-items-center">
+                        <button class="btn-outline theme-secondary mb-2" type="button" style="width: 70px; height: 70px; border-radius: 35px;" @click="saveConfig()">
                             <i class="bi bi-download" style="font-size: 35px;"></i>
                         </button>
                         <span class="text-center mb-2">Export workspace</span>
@@ -231,8 +231,8 @@ const openHelp = () => {
 
                     <!-- ******************************************************************************************* -->
 
-                    <div class="col-md-3 d-flex flex-column align-items-center">
-                        <button class="btn btn-outline-secondary d-flex align-items-center justify-content-center mb-2" type="button" style="width: 70px; height: 70px; border-radius: 35px;" @click="openHelp()">
+                    <div class="md:col-3 d-flex flex-column align-items-center">
+                        <button class="btn-outline theme-secondary mb-2" type="button" style="width: 70px; height: 70px; border-radius: 35px;" @click="openHelp()">
                             <i class="bi bi-book" style="font-size: 35px;"></i>
                         </button>
                         <span class="text-center mb-2">Documentation</span>
@@ -244,13 +244,13 @@ const openHelp = () => {
 
                 <!-- *********************************************************************************************** -->
 
-                <div class="d-none d-md-block position-absolute text-center opacity-50" style="font-size: 0.9rem; bottom: 4px;">
+                <div class="d-none md:d-block position-absolute text-center opacity-50" style="font-size: 0.9rem; bottom: 4px;">
 
                     <span>
                         © 2024-{{ new Date().getFullYear() }} <a href="https://nyxlib.org/" target="_blank">Nyx Lab</a> — <a href="https://odier.xyz/" target="_blank">Jérôme ODIER</a>, <a href="https://lpsc.in2p3.fr/" target="_blank">LPSC</a> / <a href="https://cnrs.fr/" target="_blank">CNRS</a>.
                     </span>
 
-                    <br class="d-lg-none">
+                    <br class="lg:d-none">
 
                     <span>
                         GIT commit: <a :href="`https://github.com/nyxlib/nyx-lab/tree/${GIT_RELEASE.gitCommit}`" target="_blank">{{ GIT_RELEASE.gitBranch }} / {{ GIT_RELEASE.gitCommit }}</a>, build date: {{ GIT_RELEASE.date?.split('T')[0] }}.
@@ -292,11 +292,11 @@ const openHelp = () => {
 
     <teleport to="#nyx_toolbar" v-if="configStore.modified && !state.currentPanelId">
 
-        <button class="btn btn-sm btn-outline-warning me-2" :class="{'pulse-btn': configStore.modified}" type="button" style="width: 150px;" @click="configStore.rollback()">
+        <button class="btn-sm btn-outline theme-warning me-2" :class="{'pulse-btn': configStore.modified}" type="button" style="width: 150px;" @click="configStore.rollback()">
             <i class="bi bi-x-lg"></i> Rollback changes
         </button>
 
-        <button class="btn btn-sm btn-outline-success me-0" :class="{'pulse-btn': configStore.modified}" type="button" style="width: 150px;" @click="configStore.persist()">
+        <button class="btn-sm btn-outline theme-success me-0" :class="{'pulse-btn': configStore.modified}" type="button" style="width: 150px;" @click="configStore.persist()">
             <i class="bi bi-check-lg"></i> Persist changes
         </button>
 
