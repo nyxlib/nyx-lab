@@ -54,11 +54,10 @@ export default defineConfig({
     resolve: {
         dedupe: [
             'chartjs-adapter-date-fns',
-            '@vueform/multiselect',
             'd3-geo-projection',
             'air-datepicker',
-            'bootstrap-icon',
-            '@popperjs/core',
+            'bootstrap-icons',
+            '@floating-ui/dom',
             'd3-selection',
             'vuedraggable',
             'echarts-gl',
