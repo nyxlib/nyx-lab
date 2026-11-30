@@ -3,11 +3,9 @@
 
 import {ref, watch, computed, reactive, onMounted, onBeforeUnmount} from 'vue';
 
-import Multiselect from '@vueform/multiselect';
-
 import {useNyxStore} from 'vue-nyx';
 
-import {Modal} from 'bootstrap';
+import {Dialog} from 'bootstrap';
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
@@ -304,7 +302,7 @@ defineExpose({
 
 onMounted(() => {
 
-    modalInstance = Modal.getOrCreateInstance(modalEl.value);
+    modalInstance = Dialog.getOrCreateInstance(modalEl.value);
 });
 
 /*--------------------------------------------------------------------------------------------------------------------*/
@@ -323,264 +321,262 @@ onBeforeUnmount(() => {
 
     <teleport to="body">
 
-        <div class="modal" tabindex="-1" ref="modalEl">
-            <div class="modal-dialog modal-dialog-centered modal-lg">
-                <div class="modal-content">
+        <dialog class="dialog dialog-lg" ref="modalEl">
 
-                    <!-- ******************************************************************************************* -->
+            <!-- ******************************************************************************************* -->
 
-                    <div class="modal-header px-3 py-2">
+            <div class="dialog-header px-5 py-3">
 
-                        <h5 class="modal-title">
-                            <i class="bi bi-pencil"></i>
-                            {{ state.id ? 'Edit' : 'New' }} control
-                        </h5>
+                <h5 class="dialog-title">
+                    <i class="bi bi-pencil"></i>
+                    {{ state.id ? 'Edit' : 'New' }} control
+                </h5>
 
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="dialog"></button>
 
-                    </div>
-
-                    <!-- ******************************************************************************************* -->
-
-                    <form class="modal-body px-3 py-2" id="D1531250" @submit.prevent="submit">
-
-                        <nav-tabs>
-
-                            <!-- *********************************************************************************** -->
-                            <!-- Control                                                                             -->
-                            <!-- *********************************************************************************** -->
-
-                            <tab-pane title="Control">
-
-                                <!-- ******************************************************************************* -->
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="D38EC0FA">Mode</label>
-                                            <multiselect mode="single" :required="true" :can-clear="false" :searchable="true" :create-option="false" :allow-absent="false" :close-on-select="true" :options="MODES" id="D38EC0FA" v-model="state.mode" />
-                                        </div>
-                                    </div>
-                                    <div :class="['col-md-2', {'visually-hidden': state.mode !== MODE_COMMAND}]">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="F4EBA41C">Align</label>
-                                            <multiselect mode="single" :required="true" :can-clear="false" :searchable="true" :create-option="false" :allow-absent="false" :close-on-select="true" :options="COMMAND_ALIGN" id="F4EBA41C" v-model="state.commandAlign" />
-                                        </div>
-                                    </div>
-                                    <div :class="['col-md-2', {'visually-hidden': state.mode !== MODE_COMMAND}]">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="CE02F558">Direction</label>
-                                            <multiselect mode="single" :required="true" :can-clear="false" :searchable="true" :create-option="false" :allow-absent="false" :close-on-select="true" :options="COMMAND_DIRECTION" id="CE02F558" v-model="state.commandDirection" />
-                                        </div>
-                                    </div>
-                                    <div :class="['col-md-2', {'visually-hidden': state.mode !== MODE_COMMAND}]">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="E4C38282">Show status</label>
-                                            <multiselect mode="single" :required="true" :can-clear="false" :searchable="true" :create-option="false" :allow-absent="false" :close-on-select="true" :options="COMMAND_SHOW_STATUS" id="E4C38282" v-model="state.commandShowStatus" />
-                                        </div>
-                                    </div>
-                                    <div :class="['col-md-6', {'visually-hidden': state.mode === MODE_COMMAND}]">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="E9549BAB">Max points</label>
-                                            <input class="form-control form-control-sm" type="number" min="1" step="1" placeholder="Period" :disabled="state.mode !== MODE_VARIABLE && state.mode !== MODE_SCATTER_2D && state.mode !== MODE_STREAM" :required="true" id="E9549BAB" v-model.number="state.maxPoints" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- ******************************************************************************* -->
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="F8E884DD">Control</label>
-                                            <multiselect mode="single" :required="true" :can-clear="false" :searchable="true" :create-option="true" :allow-absent="true" :close-on-select="true" :options="state.mode === MODE_COMMAND ? CONTROLS : _controls" id="F8E884DD" v-model="state.control" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="CFF21884">Shadow</label>
-                                            <multiselect mode="single" :required="true" :can-clear="false" :searchable="true" :create-option="false" :allow-absent="false" :close-on-select="true" :options="SHADOWS" id="CFF21884" v-model="state.shadow" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- ******************************************************************************* -->
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="C8C721F4">Panel</label>
-                                            <multiselect mode="single" :required="true" :can-clear="false" :searchable="true" :create-option="false" :close-on-select="true" :options="_panels" id="C8C721F4" v-model="state.panel" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="F938E61B">Plot title</label>
-                                            <input class="form-control form-control-sm" type="text" placeholder="Plot title" id="F938E61B" v-model="state.title" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- ******************************************************************************* -->
-
-                                <div class="row" v-if="state.mode === MODE_VARIABLE">
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="BBA0018F">Y variable</label>
-                                            <multiselect mode="tags" :required="true" :searchable="true" :create-option="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.variableDefs" id="BBA0018F" v-model="state.variables1" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="B4020B86">Y title</label>
-                                            <input class="form-control form-control-sm" type="text" placeholder="Y title" id="B4020B86" v-model="state.title1" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- -->
-
-                                <div class="row" v-if="state.mode === MODE_SCATTER_2D">
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="C6F79530">Y variable</label>
-                                            <multiselect mode="tags" :required="true" :searchable="true" :create-option="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.variableDefs" id="C6F79530" v-model="state.variables1" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="AA0001B6">Y title</label>
-                                            <input class="form-control form-control-sm" type="text" placeholder="Y title" id="AA0001B6" v-model="state.title1" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row" v-if="state.mode === MODE_SCATTER_2D">
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="EFE4DF78">X variable</label>
-                                            <multiselect mode="tags" :required="true" :searchable="true" :create-option="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.variableDefs" id="EFE4DF78" v-model="state.variables2" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="BD117B6E">X title</label>
-                                            <input class="form-control form-control-sm" type="text" placeholder="X title" id="BD117B6E" v-model="state.title2" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- -->
-
-                                <div class="row" v-if="state.mode === MODE_SCATTER_3D">
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="C8248234">Z variable</label>
-                                            <multiselect mode="tags" :required="true" :searchable="true" :create-option="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.variableDefs" id="C8248234" v-model="state.variables1" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="C10540B0">Z title</label>
-                                            <input class="form-control form-control-sm" type="text" placeholder="Y title" id="C10540B0" v-model="state.title1" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row" v-if="state.mode === MODE_SCATTER_3D">
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="B143F52E">Y variable</label>
-                                            <multiselect mode="tags" :required="true" :searchable="true" :create-option="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.variableDefs" id="B143F52E" v-model="state.variables2" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="DD2ABF65">Y title</label>
-                                            <input class="form-control form-control-sm" type="text" placeholder="Y title" id="DD2ABF65" v-model="state.title2" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row" v-if="state.mode === MODE_SCATTER_3D">
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="A42306A6">X variable</label>
-                                            <multiselect mode="tags" :required="true" :searchable="true" :create-option="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.variableDefs" id="A42306A6" v-model="state.variables3" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label" for="B318A291">X title</label>
-                                            <input class="form-control form-control-sm" type="text" placeholder="Y title" id="B318A291" v-model="state.title3" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- -->
-
-                                <div class="mb-3" v-if="state.mode === MODE_BLOB">
-                                    <label class="form-label" for="D2B9498A">BLOB</label>
-                                    <multiselect mode="tags" :required="true" :searchable="true" :create-option="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.blobDefs" id="D2B9498A" v-model="state.variables1" />
-                                </div>
-
-                                <!-- -->
-
-                                <div class="mb-3" v-if="state.mode === MODE_STREAM">
-                                    <label class="form-label" for="BAFEAE75">Stream</label>
-                                    <multiselect mode="tags" :required="true" :searchable="true" :create-option="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.streamDefs" id="BAFEAE75" v-model="state.variables1" />
-                                </div>
-
-                                <!-- -->
-
-                                <div class="mb-3" v-if="state.mode === MODE_COMMAND">
-                                    <label class="form-label" for="A0FFDC95">Command</label>
-                                    <multiselect mode="tags" :required="true" :searchable="true" :create-option="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.vectorDefs" id="A0FFDC95" v-model="state.variables1" />
-                                </div>
-
-                                <!-- ******************************************************************************* -->
-
-                            </tab-pane>
-
-                            <!-- *********************************************************************************** -->
-                            <!-- OPTIONS                                                                             -->
-                            <!-- *********************************************************************************** -->
-
-                            <tab-pane title="Options">
-
-                                <div v-for="(option, index) in _options" :key="index">
-
-                                    <control-option :type="option.type" :name="option.name" :label="option.label" :min="option.min" :max="option.max" :step="option.step" :default-value="option.defaultValue" v-model="state.options[option.name]"></control-option>
-
-                                </div>
-
-                            </tab-pane>
-
-                            <!-- *********************************************************************************** -->
-
-                        </nav-tabs>
-
-                    </form>
-
-                    <!-- ******************************************************************************************* -->
-
-                    <div class="modal-footer px-3 py-1">
-
-                        <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">
-                            <i class="bi bi-x-lg"></i> Cancel
-                        </button>
-
-                        <button class="btn btn-success" type="submit" form="D1531250" :disabled="!isValid">
-                            <i class="bi bi-check-lg"></i> Add
-                        </button>
-
-                    </div>
-
-                    <!-- ******************************************************************************************* -->
-
-                </div>
             </div>
-        </div>
+
+            <!-- ******************************************************************************************* -->
+
+            <form class="dialog-body px-5 py-3" id="D1531250" @submit.prevent="submit">
+
+                <nav-tabs content-class="mb-3">
+
+                    <!-- *********************************************************************************** -->
+                    <!-- Control                                                                             -->
+                    <!-- *********************************************************************************** -->
+
+                    <tab-pane title="Control" pane-class="form-group">
+
+                        <!-- ******************************************************************************* -->
+
+                        <div class="row gy-3">
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="D38EC0FA">Mode</label>
+                                    <combobox :searchable="true" :required="true" :can-clear="false" :allow-custom="false" :close-on-select="true" :options="MODES" id="D38EC0FA" v-model="state.mode" />
+                                </div>
+                            </div>
+                            <div :class="['md:col-2', {'visually-hidden': state.mode !== MODE_COMMAND}]">
+                                <div class="form-field">
+                                    <label class="form-label" for="F4EBA41C">Align</label>
+                                    <combobox :searchable="true" :required="true" :can-clear="false" :allow-custom="false" :close-on-select="true" :options="COMMAND_ALIGN" id="F4EBA41C" v-model="state.commandAlign" />
+                                </div>
+                            </div>
+                            <div :class="['md:col-2', {'visually-hidden': state.mode !== MODE_COMMAND}]">
+                                <div class="form-field">
+                                    <label class="form-label" for="CE02F558">Direction</label>
+                                    <combobox :searchable="true" :required="true" :can-clear="false" :allow-custom="false" :close-on-select="true" :options="COMMAND_DIRECTION" id="CE02F558" v-model="state.commandDirection" />
+                                </div>
+                            </div>
+                            <div :class="['md:col-2', {'visually-hidden': state.mode !== MODE_COMMAND}]">
+                                <div class="form-field">
+                                    <label class="form-label" for="E4C38282">Show status</label>
+                                    <combobox :searchable="true" :required="true" :can-clear="false" :allow-custom="false" :close-on-select="true" :options="COMMAND_SHOW_STATUS" id="E4C38282" v-model="state.commandShowStatus" />
+                                </div>
+                            </div>
+                            <div :class="['md:col-6', {'visually-hidden': state.mode === MODE_COMMAND}]">
+                                <div class="form-field">
+                                    <label class="form-label" for="E9549BAB">Max points</label>
+                                    <input class="form-control form-control-sm" type="number" min="1" step="1" placeholder="Period" :disabled="state.mode !== MODE_VARIABLE && state.mode !== MODE_SCATTER_2D && state.mode !== MODE_STREAM" :required="true" id="E9549BAB" v-model.number="state.maxPoints" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ******************************************************************************* -->
+
+                        <div class="row gy-3">
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="F8E884DD">Control</label>
+                                    <combobox :searchable="true" :required="true" :can-clear="false" :allow-custom="true" :allow-absent="true" :close-on-select="true" :options="state.mode === MODE_COMMAND ? CONTROLS : _controls" id="F8E884DD" v-model="state.control" />
+                                </div>
+                            </div>
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="CFF21884">Shadow</label>
+                                    <combobox :searchable="true" :required="true" :can-clear="false" :allow-custom="false" :close-on-select="true" :options="SHADOWS" id="CFF21884" v-model="state.shadow" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ******************************************************************************* -->
+
+                        <div class="row gy-3">
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="C8C721F4">Panel</label>
+                                    <combobox :searchable="true" :required="true" :can-clear="false" :allow-custom="false" :close-on-select="true" :options="_panels" id="C8C721F4" v-model="state.panel" />
+                                </div>
+                            </div>
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="F938E61B">Plot title</label>
+                                    <input class="form-control form-control-sm" type="text" placeholder="Plot title" id="F938E61B" v-model="state.title" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ******************************************************************************* -->
+
+                        <!-- MODE_VARIABLE -->
+
+                        <div class="row gy-3" v-if="state.mode === MODE_VARIABLE">
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="BBA0018F">Y variable</label>
+                                    <combobox :searchable="true" :multiple="true" :required="true" :allow-custom="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.variableDefs" id="BBA0018F" v-model="state.variables1" />
+                                </div>
+                            </div>
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="B4020B86">Y title</label>
+                                    <input class="form-control form-control-sm" type="text" placeholder="Y title" id="B4020B86" v-model="state.title1" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MODE_SCATTER_2D -->
+
+                        <div class="row gy-3" v-if="state.mode === MODE_SCATTER_2D">
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="C6F79530">Y variable</label>
+                                    <combobox :searchable="true" :multiple="true" :required="true" :allow-custom="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.variableDefs" id="C6F79530" v-model="state.variables1" />
+                                </div>
+                            </div>
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="AA0001B6">Y title</label>
+                                    <input class="form-control form-control-sm" type="text" placeholder="Y title" id="AA0001B6" v-model="state.title1" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row gy-3" v-if="state.mode === MODE_SCATTER_2D">
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="EFE4DF78">X variable</label>
+                                    <combobox :searchable="true" :multiple="true" :required="true" :allow-custom="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.variableDefs" id="EFE4DF78" v-model="state.variables2" />
+                                </div>
+                            </div>
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="BD117B6E">X title</label>
+                                    <input class="form-control form-control-sm" type="text" placeholder="X title" id="BD117B6E" v-model="state.title2" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MODE_SCATTER_3D -->
+
+                        <div class="row gy-3" v-if="state.mode === MODE_SCATTER_3D">
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="C8248234">Z variable</label>
+                                    <combobox :searchable="true" :multiple="true" :required="true" :allow-custom="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.variableDefs" id="C8248234" v-model="state.variables1" />
+                                </div>
+                            </div>
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="C10540B0">Z title</label>
+                                    <input class="form-control form-control-sm" type="text" placeholder="Y title" id="C10540B0" v-model="state.title1" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row gy-3" v-if="state.mode === MODE_SCATTER_3D">
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="B143F52E">Y variable</label>
+                                    <combobox :searchable="true" :multiple="true" :required="true" :allow-custom="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.variableDefs" id="B143F52E" v-model="state.variables2" />
+                                </div>
+                            </div>
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="DD2ABF65">Y title</label>
+                                    <input class="form-control form-control-sm" type="text" placeholder="Y title" id="DD2ABF65" v-model="state.title2" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row gy-3" v-if="state.mode === MODE_SCATTER_3D">
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="A42306A6">X variable</label>
+                                    <combobox :searchable="true" :multiple="true" :required="true" :allow-custom="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.variableDefs" id="A42306A6" v-model="state.variables3" />
+                                </div>
+                            </div>
+                            <div class="md:col-6">
+                                <div class="form-field">
+                                    <label class="form-label" for="B318A291">X title</label>
+                                    <input class="form-control form-control-sm" type="text" placeholder="Y title" id="B318A291" v-model="state.title3" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MODE_BLOB -->
+
+                        <div class="form-field" v-if="state.mode === MODE_BLOB">
+                            <label class="form-label" for="D2B9498A">BLOB</label>
+                            <combobox :searchable="true" :multiple="true" :required="true" :allow-custom="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.blobDefs" id="D2B9498A" v-model="state.variables1" />
+                        </div>
+
+                        <!-- MODE_STREAM -->
+
+                        <div class="form-field" v-if="state.mode === MODE_STREAM">
+                            <label class="form-label" for="BAFEAE75">Stream</label>
+                            <combobox :searchable="true" :multiple="true" :required="true" :allow-custom="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.streamDefs" id="BAFEAE75" v-model="state.variables1" />
+                        </div>
+
+                        <!-- MODE_COMMAND -->
+
+                        <div class="form-field" v-if="state.mode === MODE_COMMAND">
+                            <label class="form-label" for="A0FFDC95">Command</label>
+                            <combobox :searchable="true" :multiple="true" :required="true" :allow-custom="true" :allow-absent="true" :close-on-select="true" :options="nyxStore.vectorDefs" id="A0FFDC95" v-model="state.variables1" />
+                        </div>
+
+                        <!-- ******************************************************************************* -->
+
+                    </tab-pane>
+
+                    <!-- *********************************************************************************** -->
+                    <!-- OPTIONS                                                                             -->
+                    <!-- *********************************************************************************** -->
+
+                    <tab-pane title="Options">
+
+                        <div v-for="(option, index) in _options" :key="index">
+
+                            <control-option :type="option.type" :name="option.name" :label="option.label" :min="option.min" :max="option.max" :step="option.step" :default-value="option.defaultValue" v-model="state.options[option.name]"></control-option>
+
+                        </div>
+
+                    </tab-pane>
+
+                    <!-- *********************************************************************************** -->
+
+                </nav-tabs>
+
+            </form>
+
+            <!-- ******************************************************************************************* -->
+
+            <div class="dialog-footer px-5 py-3">
+
+                <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="dialog">
+                    <i class="bi bi-x-lg"></i> Cancel
+                </button>
+
+                <button class="btn-solid theme-success" type="submit" form="D1531250" :disabled="!isValid">
+                    <i class="bi bi-check-lg"></i> Add
+                </button>
+
+            </div>
+
+            <!-- ******************************************************************************************* -->
+
+        </dialog>
 
     </teleport>
 

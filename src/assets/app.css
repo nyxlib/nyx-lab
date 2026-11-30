@@ -1,6 +1,6 @@
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-@import url("sweetalert2/themes/bootstrap-5.css");
+@import url("sweetalert2/dist/sweetalert2.css");
 
 @import url("gridstack/dist/gridstack.css");
 
@@ -10,101 +10,86 @@
 /* BOOTSTRAP                                                                                                          */
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-:root {
+.btn,
+.btn-link,
+.btn-icon,
+.btn-solid,
+.btn-outline,
+.btn-subtle,
+.btn-text {
 
-    --bs-border-radius: 0.75rem;
-    --bs-border-radius-sm: 0.75rem;
+    --bs-btn-border-radius: var(--bs-radius-7);
 }
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-/* sm ≥ 576px */
-@media (min-width: 576px) {
-    .w-sm-25 { width: 25% !important; }
-    .w-sm-50 { width: 50% !important; }
-    .w-sm-75 { width: 75% !important; }
-    .w-sm-100 { width: 100% !important; }
-    .w-sm-auto { width: auto !important; }
-}
+.form-control,
+.combobox-control {
 
-/* md ≥ 768px */
-@media (min-width: 768px) {
-    .w-md-25 { width: 25% !important; }
-    .w-md-50 { width: 50% !important; }
-    .w-md-75 { width: 75% !important; }
-    .w-md-100 { width: 100% !important; }
-    .w-md-auto { width: auto !important; }
-}
-
-/* lg ≥ 992px */
-@media (min-width: 992px) {
-    .w-lg-25 { width: 25% !important; }
-    .w-lg-50 { width: 50% !important; }
-    .w-lg-75 { width: 75% !important; }
-    .w-lg-100 { width: 100% !important; }
-    .w-lg-auto { width: auto !important; }
-}
-
-/* xl ≥ 1200px */
-@media (min-width: 1200px) {
-    .w-xl-25 { width: 25% !important; }
-    .w-xl-50 { width: 50% !important; }
-    .w-xl-75 { width: 75% !important; }
-    .w-xl-100 { width: 100% !important; }
-    .w-xl-auto { width: auto !important; }
-}
-
-/* xxl ≥ 1400px */
-@media (min-width: 1400px) {
-    .w-xxl-25 { width: 25% !important; }
-    .w-xxl-50 { width: 50% !important; }
-    .w-xxl-75 { width: 75% !important; }
-    .w-xxl-100 { width: 100% !important; }
-    .w-xxl-auto { width: auto !important; }
+    --bs-control-border-radius: var(--bs-radius-7);
 }
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-input:invalid {
+.form-adorn:has(> .form-ghost:disabled) {
 
-    background-color: rgba(var(--bs-danger-rgb), 0.25);
+    color: var(--bs-control-disabled-color);
+    background-color: var(--bs-control-disabled-bg);
+    border-color: var(--bs-control-disabled-border-color);
+
+    cursor: not-allowed;
+}
+
+.form-adorn:has(> .form-ghost:disabled) > i {
+
+    pointer-events: none;
 }
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-label,
-.form-label {
+.dialog {
 
-    display: inline-block;
-
-    margin-bottom: 0.25rem;
+    max-height: calc(100% - 47px - 0.5rem);
 }
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-.modal,
-.offcanvas,
-.modal-backdrop,
-.spinner-backdrop,
-.offcanvas-backdrop {
+.drawer,
+.spinner-backdrop {
 
     top: 47px !important;
 }
 
 /*--------------------------------------------------------------------------------------------------------------------*/
-
-.modal-dialog {
-
-    margin: 0 auto;
-
-    padding: 0.25rem;
-}
-
+/* DIALOGS                                                                                                            */
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-.btn-group > .btn {
+.nyx-dialog {
 
-    margin-bottom: 0;
+    --swal2-padding: var(--bs-spacer-7);
+    --swal2-border: var(--bs-border-width) solid var(--bs-border-color);
+    --swal2-border-radius: var(--bs-radius-7);
+    --swal2-background: var(--bs-bg-body);
+    --swal2-color: var(--bs-fg-body);
+
+    --swal2-title-padding: 0 0 var(--bs-spacer-5);
+    --swal2-html-container-padding: 0 0 var(--bs-spacer-5);
+
+    --swal2-input-border: var(--bs-border-width) solid var(--bs-border-color);
+    --swal2-input-border-radius: var(--bs-radius-5);
+    --swal2-input-background: var(--bs-bg-body);
+    --swal2-input-focus-border: var(--bs-border-width) solid var(--bs-primary-border);
+    --swal2-input-focus-box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+
+    --swal2-validation-message-background: var(--bs-danger-bg-subtle);
+    --swal2-validation-message-color: var(--bs-danger-fg-emphasis);
+
+    --swal2-footer-border-color: var(--bs-border-color);
+    --swal2-footer-color: var(--bs-fg-2);
+    --swal2-close-button-color: var(--bs-fg-body);
+
+    --swal2-actions-justify-content: flex-end;
+    --swal2-actions-margin: var(--bs-spacer-5) 0 0;
 }
 
 /*--------------------------------------------------------------------------------------------------------------------*/
@@ -125,7 +110,7 @@ html, body,
 
 #nyx_lab {
 
-    background-color: rgba(var(--bs-body-color-rgb), 0.03);
+    background-color: color-mix(in oklch, var(--bs-fg-body) 3%, transparent);
 }
 
 /*--------------------------------------------------------------------------------------------------------------------*/
@@ -201,7 +186,7 @@ body[data-environment="desktop"][data-maximized="false"]::after {
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 /*noinspection CssNonIntegerLengthInPixels*/
-@media (max-width: 991.98px) { /* < lg */
+@media (max-width: 1023.98px) { /* < lg */
 
     #nyx_toolbar > *:not(:last-child) {
 
@@ -250,19 +235,17 @@ body[data-environment="desktop"][data-maximized="false"]::after {
 /* PULSING BUTTONS                                                                                                    */
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-.btn-success.pulse-btn,
-.btn-outline-success.pulse-btn{
+.theme-success.pulse-btn {
 
     color: var(--bs-white);
-    background-color: var(--bs-success);
+    background-color: var(--bs-success-bg);
     animation: pulse 1.5s infinite;
 }
 
-.btn-warning.pulse-btn,
-.btn-outline-warning.pulse-btn{
+.theme-warning.pulse-btn {
 
     color: var(--bs-black);
-    background-color: var(--bs-warning);
+    background-color: var(--bs-warning-bg);
     animation: pulse 1.5s infinite;
 }
 
