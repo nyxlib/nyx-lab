@@ -217,7 +217,7 @@ onBeforeUnmount(() => {
     <!-- *********************************************************************************************************** -->
 
     <div class="card">
-        <div class="card-header d-block px-3 py-2">
+        <div class="card-header d-block px-5 py-3">
             Addons
             [
             <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="addonAppend()">
@@ -238,7 +238,7 @@ onBeforeUnmount(() => {
             </button>
             ]
         </div>
-        <div class="card-body px-3 py-2">
+        <div class="card-body px-5 py-3">
 
             <!-- *************************************************************************************************** -->
 
