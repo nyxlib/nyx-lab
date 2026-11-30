@@ -187,7 +187,7 @@ onMounted(() => {
 
         <!-- *************************************************************************************************** -->
 
-            <div class="navbar-brand">
+            <div class="navbar-brand" style="font-size: 20px; font-weight: 400;">
 
                 <i class="bi bi-stars"></i> {{ configStore.globals.windowTitle }}
 
