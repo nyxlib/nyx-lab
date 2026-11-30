@@ -32,14 +32,18 @@ export default {
 
                 /*----------------------------------------------------------------------------------------------------*/
 
-                toggleEl.classList.add('bi', 'bi-eye-fill', 'text-secondary', 'position-absolute');
+                toggleEl.classList.add('bi', 'bi-eye-fill', 'fg-secondary');
 
-                toggleEl.style.setProperty('right', '1.0rem');
-                toggleEl.style.setProperty('bottom', '0.2rem');
+                toggleEl.style.cursor = 'pointer';
 
                 /*----------------------------------------------------------------------------------------------------*/
 
-                const onClickFunc = () => {
+                toggleEl.onclick = () => {
+
+                    if(inputEl.disabled)
+                    {
+                        return;
+                    }
 
                     /**/ if(inputEl.type !== 'password') {
                         toggleEl.classList.remove('bi-eye-slash-fill');
@@ -53,14 +57,10 @@ export default {
                     }
                 };
 
-                toggleEl.addEventListener('click', onClickFunc);
-
                 /*----------------------------------------------------------------------------------------------------*/
 
-                inputEl.parentElement.classList.add('position-relative');
                 inputEl.parentElement.appendChild(toggleEl);
 
-                inputEl.onClickFunc = onClickFunc;
                 inputEl.toggleEl = toggleEl;
                 inputEl.type = 'password';
 
@@ -71,10 +71,9 @@ export default {
 
             unmounted(inputEl)
             {
-                if(inputEl.toggleEl && inputEl.onClickFunc)
-                {
-                    inputEl.toggleEl.removeEventListener('click', inputEl.onClickFunc);
-                }
+                inputEl.toggleEl?.remove();
+
+                delete inputEl.toggleEl;
             }
 
             /*--------------------------------------------------------------------------------------------------------*/
