@@ -284,7 +284,7 @@ onMounted(() => {
         <!-- MENU                                                                                                    -->
         <!-- ******************************************************************************************************* -->
 
-        <ul class="nav nav-pills flex-column align-items-center rounded-0 pt-0" style="width: 4rem;" id="nyx_main_left">
+        <ul class="nav nav-pills theme-primary flex-column align-items-center rounded-0 pt-0" style="width: 4rem;" id="nyx_main_left">
 
             <!-- *************************************************************************************************** -->
 
