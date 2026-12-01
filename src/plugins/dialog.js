@@ -104,6 +104,8 @@ const _notify_fallback = (title, message) => {
     /*----------------------------------------------------------------------------------------------------------------*/
 
     return _toast.fire({
+        topLayer: true,
+        target: document.querySelector('dialog:modal') ?? document.body,
         icon: icon,
         title: title,
         text: message,
@@ -266,6 +268,8 @@ const _show = (message, title, options = {}) => {
     /*----------------------------------------------------------------------------------------------------------------*/
 
     const dialogOptions = {
+        topLayer: true,
+        target: document.querySelector('dialog:modal') ?? document.body,
         heightAuto: false,
         width: 'min(800px, calc(100vw - 2rem))',
         customClass: {
@@ -313,6 +317,8 @@ const _confirm = (message, title, options = {}) => {
     /*----------------------------------------------------------------------------------------------------------------*/
 
     const dialogOptions = {
+        topLayer: true,
+        target: document.querySelector('dialog:modal') ?? document.body,
         heightAuto: false,
         width: 'min(800px, calc(100vw - 2rem))',
         customClass: {
