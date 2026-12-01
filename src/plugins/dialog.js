@@ -1,6 +1,6 @@
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-import Swal from 'sweetalert2';
+import Swal from 'sweetalert2/dist/sweetalert2.js';
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
@@ -63,6 +63,9 @@ const _unlock = () => {
 
 const _toast = Swal.mixin({
     toast: true,
+    customClass: {
+        container: 'swal2-bootstrap-6',
+    },
     position: 'top-end',
     showConfirmButton: false,
     timer: 3000,
@@ -266,7 +269,8 @@ const _show = (message, title, options = {}) => {
         heightAuto: false,
         width: 'min(800px, calc(100vw - 2rem))',
         customClass: {
-            popup: 'nyx-dialog shadow',
+            container: 'swal2-bootstrap-6',
+            popup: 'shadow',
             actions: 'gap-3',
             confirmButton: 'btn-outline theme-success',
         },
@@ -312,7 +316,8 @@ const _confirm = (message, title, options = {}) => {
         heightAuto: false,
         width: 'min(800px, calc(100vw - 2rem))',
         customClass: {
-            popup: 'nyx-dialog shadow',
+            container: 'swal2-bootstrap-6',
+            popup: 'shadow',
             actions: 'gap-3',
             confirmButton: 'btn-outline theme-success',
             cancelButton: 'btn-solid theme-danger',

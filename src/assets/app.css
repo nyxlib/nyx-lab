@@ -1,6 +1,6 @@
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-@import url("sweetalert2/dist/sweetalert2.css");
+@import url("./sweetalert2-bootstrap-6.css");
 
 @import url("gridstack/dist/gridstack.css");
 
@@ -8,6 +8,25 @@
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* BOOTSTRAP                                                                                                          */
+/*--------------------------------------------------------------------------------------------------------------------*/
+
+[data-bs-theme="dark"] {
+
+    --bs-bg-body: #212529;
+    --bs-bg-1: #2b3035;
+    --bs-bg-2: #343a40;
+    --bs-bg-3: #3f454c;
+    --bs-bg-4: #495057;
+
+    --bs-fg-body: #dee2e6;
+    --bs-fg-1: #ced4da;
+    --bs-fg-2: #adb5bd;
+    --bs-fg-3: #6c757d;
+    --bs-fg-4: #495057;
+
+    --bs-border-color: #495057;
+}
+
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 .btn,
@@ -58,38 +77,6 @@
 .spinner-backdrop {
 
     top: 47px !important;
-}
-
-/*--------------------------------------------------------------------------------------------------------------------*/
-/* DIALOGS                                                                                                            */
-/*--------------------------------------------------------------------------------------------------------------------*/
-
-.nyx-dialog {
-
-    --swal2-padding: var(--bs-spacer-7);
-    --swal2-border: var(--bs-border-width) solid var(--bs-border-color);
-    --swal2-border-radius: var(--bs-radius-7);
-    --swal2-background: var(--bs-bg-body);
-    --swal2-color: var(--bs-fg-body);
-
-    --swal2-title-padding: 0 0 var(--bs-spacer-5);
-    --swal2-html-container-padding: 0 0 var(--bs-spacer-5);
-
-    --swal2-input-border: var(--bs-border-width) solid var(--bs-border-color);
-    --swal2-input-border-radius: var(--bs-radius-5);
-    --swal2-input-background: var(--bs-bg-body);
-    --swal2-input-focus-border: var(--bs-border-width) solid var(--bs-primary-border);
-    --swal2-input-focus-box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
-
-    --swal2-validation-message-background: var(--bs-danger-bg-subtle);
-    --swal2-validation-message-color: var(--bs-danger-fg-emphasis);
-
-    --swal2-footer-border-color: var(--bs-border-color);
-    --swal2-footer-color: var(--bs-fg-2);
-    --swal2-close-button-color: var(--bs-fg-body);
-
-    --swal2-actions-justify-content: flex-end;
-    --swal2-actions-margin: var(--bs-spacer-5) 0 0;
 }
 
 /*--------------------------------------------------------------------------------------------------------------------*/
