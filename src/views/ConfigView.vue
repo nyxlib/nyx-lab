@@ -395,7 +395,7 @@ onMounted(() => {
             <i class="bi bi-upload"></i> Import
         </button>
 
-        <button class="btn-sm btn-outline theme-primary me-5" type="button" style="width: 100px;" @click="configStore.export()">
+        <button class="btn-sm btn-outline theme-primary me-3" type="button" style="width: 100px;" @click="configStore.export()">
             <i class="bi bi-download"></i> Export
         </button>
 
