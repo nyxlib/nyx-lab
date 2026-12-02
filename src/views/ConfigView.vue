@@ -268,7 +268,7 @@ onMounted(() => {
                             </div>
                             <div class="card-body">
 
-                                <div class="overflow-y-scroll" style="height: 480px;" ref="licenseRef"></div>
+                                <div class="overflow-y-scroll" style="height: 500px;" ref="licenseRef"></div>
 
                             </div>
                         </div>
