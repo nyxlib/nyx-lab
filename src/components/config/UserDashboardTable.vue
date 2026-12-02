@@ -134,7 +134,7 @@ const userDashboardEnabled = (userDashboard) => {
                 </div>
             </div>
         </div>
-        <div class="card-body px-5 py-3">
+        <div class="card-body">
 
             <!-- *************************************************************************************************** -->
 

@@ -136,7 +136,7 @@ onMounted(getFilenames);
     <!-- *********************************************************************************************************** -->
 
     <div class="card">
-        <div class="card-header d-block px-5 py-3">
+        <div class="card-header d-block">
             Cache
             [
             <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="getFilenames()">
@@ -149,7 +149,7 @@ onMounted(getFilenames);
             </button>
             ]
         </div>
-        <div class="card-body px-5 py-3">
+        <div class="card-body">
 
             <!-- *************************************************************************************************** -->
 

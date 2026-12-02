@@ -159,11 +159,11 @@ onMounted(() => {
 
                         <!-- *************************************************************************************** -->
 
-                        <div class="shadow-sm card">
+                        <div class="card shadow-sm">
                             <div class="card-header d-block">
                                 <i class="bi bi-window"></i> Nyx Lab
                             </div>
-                            <div class="card-body form-group">
+                            <div class="card-body">
 
                                 <div class="row gy-3">
                                     <div class="lg:col-6">
@@ -195,11 +195,11 @@ onMounted(() => {
 
                         <!-- *************************************************************************************** -->
 
-                        <div class="shadow-sm card">
+                        <div class="card shadow-sm">
                             <div class="card-header d-block">
                                 <i class="bi bi-hdd-stack"></i> Servers
                             </div>
-                            <div class="card-body form-group">
+                            <div class="card-body">
 
                                 <div class="form-field">
                                     <label class="form-label" for="F3AB1470">MQTT Broker URL<!-- ********************************** --></label>
@@ -262,7 +262,7 @@ onMounted(() => {
 
                         <!-- *************************************************************************************** -->
 
-                        <div class="shadow-sm card">
+                        <div class="card shadow-sm">
                             <div class="card-header d-block">
                                 <i class="bi bi-bank"></i> License
                             </div>
@@ -275,7 +275,7 @@ onMounted(() => {
 
                         <!-- *************************************************************************************** -->
 
-                        <div class="shadow-sm card">
+                        <div class="card shadow-sm">
                             <div class="card-header d-block">
                                 <i class="bi bi-lightning-charge"></i> Powered by
                             </div>
