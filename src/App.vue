@@ -71,7 +71,7 @@ const about = () => {
         '<h1>Nyx Lab</h1>',
         '<br />',
         'website: <a href="https://nyxlib.org/" target="_blank">https://nyxlib.org/</a>,',
-        'repository: <a href="https://github.com/nyxlib/nyx-lab/" target="_blank">https://github.com/nyxlib/nyx-lab/</a>,',
+        'repositories: <a href="https://github.com/nyxlib/" target="_blank">https://github.com/nyxlib/</a>,',
         '<br /><br />',
         'author: Jérôme ODIER &lt;<a href="mailto:jerome.odier@lpsc.in2p3.fr">jerome.odier@lpsc.in2p3.fr</a>&gt;',
     ].join('\n'), 'About', {icon: 'info', html: true});
