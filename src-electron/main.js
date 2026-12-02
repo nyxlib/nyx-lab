@@ -113,10 +113,10 @@ const createWindow = () => {
     /*----------------------------------------------------------------------------------------------------------------*/
 
     mainWindow = new BrowserWindow({
-        height: 800,
-        width: 1300,
-        minHeight: 800,
-        minWidth: 1300,
+        height: 900,
+        width: 1440,
+        minHeight: 900,
+        minWidth: 1440,
         show: false,
         frame: false,
         hasShadow: false,
