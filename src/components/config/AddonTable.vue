@@ -243,7 +243,7 @@ onBeforeUnmount(() => {
             <!-- *************************************************************************************************** -->
 
             <div class="table-responsive">
-                <table class="table table-sm table-striped">
+                <table class="table table-sm table-striped mb-0">
 
                     <!-- ******************************************************************************************* -->
 
