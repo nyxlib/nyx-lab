@@ -57,6 +57,10 @@
     padding-inline: var(--tab-radius);
 }
 
+.nav-tabs .nav-link {
+    transition: color 0.15s ease-in-out;
+}
+
 .nav-tabs .nav-link.active {
     --tab-border: var(--bs-nav-tabs-border-color);
     --tab-bg: var(--bs-nav-tabs-link-active-bg);
