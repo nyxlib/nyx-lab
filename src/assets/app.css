@@ -51,18 +51,48 @@
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-.form-adorn:has(.form-ghost:disabled) {
+.nav-tabs {
+    --tab-radius: 12px;
 
-    color: var(--bs-control-disabled-color);
-    background-color: var(--bs-control-disabled-bg);
-    border-color: var(--bs-control-disabled-border-color);
-
-    cursor: not-allowed;
+    padding-inline: var(--tab-radius);
 }
 
-.form-adorn:has(.form-ghost:disabled) > i {
+.nav-tabs .nav-link.active {
+    --tab-border: var(--bs-nav-tabs-border-color);
+    --tab-bg: var(--bs-nav-tabs-link-active-bg);
 
+    position: relative;
+    z-index: 1;
+    border-color: var(--tab-border) var(--tab-border) var(--tab-bg);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.nav-tabs .nav-link.active::before,
+.nav-tabs .nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    width: calc(var(--tab-radius) + 1px);
+    height: calc(var(--tab-radius) + 1px);
     pointer-events: none;
+    background: radial-gradient(
+        circle at var(--tab-center) 0.5px,
+        transparent calc(var(--tab-radius) - 0.75px),
+        var(--tab-border) calc(var(--tab-radius) - 0.25px),
+        var(--tab-border) calc(var(--tab-radius) + 0.25px),
+        var(--tab-bg) calc(var(--tab-radius) + 0.75px)
+    );
+}
+
+.nav-tabs .nav-link.active::before {
+    right: 100%;
+    --tab-center: 0.5px;
+}
+
+.nav-tabs .nav-link.active::after {
+    left: 100%;
+    --tab-center: calc(100% - 0.5px);
 }
 
 /*--------------------------------------------------------------------------------------------------------------------*/
