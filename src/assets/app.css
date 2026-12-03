@@ -122,12 +122,16 @@ html, body,
 
 #nyx_lab {
 
+    background-color: var(--bs-bg-1);
+
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
     overflow: hidden;
 }
 
 #nyx_main {
+
+    background-color: var(--bs-bg-1);
 
     display: grid;
     grid-template-columns: 4rem minmax(0, 1fr);
@@ -259,7 +263,7 @@ body[data-environment="desktop"][data-maximized="false"]::after {
 @keyframes pulse {
 
     0% { transform: scale(1.00); }
-    50% { transform: scale(1.08); }
+    50% { transform: scale(1.04); }
     100% { transform: scale(1.00); }
 }
 
