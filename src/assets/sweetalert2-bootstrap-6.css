@@ -9,8 +9,8 @@
 .swal2-bootstrap-6 {
 
     /* BACKDROP */
-    --swal2-backdrop: light-dark(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.65));
-    --swal2-backdrop-transition: background-color 0.15s linear;
+    --swal2-backdrop: var(--bs-dialog-backdrop-bg, light-dark(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.65)));
+    --swal2-backdrop-transition: background-color 0.15s linear, backdrop-filter 0.15s linear;
 
     /* POPUP */
     --swal2-width: 32rem;
@@ -99,6 +99,20 @@
     --swal2-toast-border: var(--bs-border-width) solid var(--bs-border-color);
     --swal2-toast-box-shadow: var(--bs-box-shadow-lg);
     --swal2-timer-progress-bar-background: color-mix(in oklch, var(--bs-fg-body) 30%, transparent);
+}
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+/* BACKDROP                                                                                                           */
+/*--------------------------------------------------------------------------------------------------------------------*/
+
+.swal2-container.swal2-bootstrap-6 {
+
+    backdrop-filter: blur(0);
+}
+
+body.swal2-shown:not(.swal2-no-backdrop, .swal2-toast-shown) .swal2-container.swal2-bootstrap-6:is(.swal2-backdrop-show, .swal2-noanimation):not(.swal2-backdrop-hide) {
+
+    backdrop-filter: blur(var(--bs-dialog-backdrop-blur, 8px));
 }
 
 /*--------------------------------------------------------------------------------------------------------------------*/
