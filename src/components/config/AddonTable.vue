@@ -220,22 +220,22 @@ onBeforeUnmount(() => {
         <div class="card-header d-block">
             Addons
             [
-            <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="addonAppend()">
-                <i class="bi bi-plus-lg"></i>
-                Add addon
-            </button>
-            <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="pageAppend()">
-                <i class="bi bi-plus-lg"></i>
-                Add page
-            </button>
-            <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="addonSearch()">
-                <i class="bi bi-search"></i>
-                Search
-            </button>
-            <button class="btn-xs btn-solid theme-primary me-0" type="button" @click="showConsole()">
-                <i class="bi bi bi-card-text"></i>
-                Console
-            </button>
+                <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="addonAppend()">
+                    <i class="bi bi-plus-lg"></i>
+                    Add addon
+                </button>
+                <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="pageAppend()">
+                    <i class="bi bi-plus-lg"></i>
+                    Add page
+                </button>
+                <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="addonSearch()">
+                    <i class="bi bi-search"></i>
+                    Search
+                </button>
+                <button class="btn-xs btn-solid theme-primary me-0" type="button" @click="showConsole()">
+                    <i class="bi bi bi-card-text"></i>
+                    Console
+                </button>
             ]
         </div>
         <div class="card-body">

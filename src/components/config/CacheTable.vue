@@ -139,14 +139,14 @@ onMounted(getFilenames);
         <div class="card-header d-block">
             Cache
             [
-            <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="getFilenames()">
-                <i class="bi bi-recycle"></i>
-                Reload cache
-            </button>
-            <button class="btn-xs btn-solid theme-danger me-0" type="button" @click="delFilenames()">
-                <i class="bi bi-trash2"></i>
-                Flush cache
-            </button>
+                <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="getFilenames()">
+                    <i class="bi bi-recycle"></i>
+                    Reload cache
+                </button>
+                <button class="btn-xs btn-solid theme-danger me-0" type="button" @click="delFilenames()">
+                    <i class="bi bi-trash2"></i>
+                    Flush cache
+                </button>
             ]
         </div>
         <div class="card-body">
