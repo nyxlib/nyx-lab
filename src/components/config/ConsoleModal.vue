@@ -92,7 +92,7 @@ onBeforeUnmount(() => {
 
             <div class="dialog-body px-5 py-3">
 
-                <pre class="font-monospace overflow-y-scroll" style="min-height: 30vh; max-height: 80vh;"><code v-for="line in lines" :key="line">{{ `${line.trim()}\n` }}</code></pre>
+                <pre class="font-monospace overflow-y-scroll m-0" style="min-height: 30vh; max-height: 80vh;"><code v-for="line in lines" :key="line">{{ `${line.trim()}\n` }}</code></pre>
 
             </div>
 
