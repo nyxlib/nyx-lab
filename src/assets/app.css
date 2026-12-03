@@ -52,7 +52,7 @@
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 .nav-tabs {
-    --tab-radius: 12px;
+    --tab-radius: 10px;
 
     padding-inline: var(--tab-radius);
 }
@@ -77,22 +77,20 @@
     height: calc(var(--tab-radius) + 1px);
     pointer-events: none;
     background: radial-gradient(
-        circle at var(--tab-center) 0.5px,
+        circle at 0.5px 0.5px,
         transparent calc(var(--tab-radius) - 0.75px),
-        var(--tab-border) calc(var(--tab-radius) - 0.25px),
-        var(--tab-border) calc(var(--tab-radius) + 0.25px),
+        var(--tab-border) calc(var(--tab-radius) - 0.25px) calc(var(--tab-radius) + 0.25px),
         var(--tab-bg) calc(var(--tab-radius) + 0.75px)
     );
 }
 
 .nav-tabs .nav-link.active::before {
     right: 100%;
-    --tab-center: 0.5px;
 }
 
 .nav-tabs .nav-link.active::after {
     left: 100%;
-    --tab-center: calc(100% - 0.5px);
+    transform: scaleX(-1);
 }
 
 /*--------------------------------------------------------------------------------------------------------------------*/
