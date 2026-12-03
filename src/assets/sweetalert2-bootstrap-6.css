@@ -132,6 +132,8 @@ body.swal2-shown:not(.swal2-no-backdrop, .swal2-toast-shown) .swal2-container.sw
     }
 }
 
+/*--------------------------------------------------------------------------------------------------------------------*/
+
 @keyframes bootstrap-6-fade-out {
 
     from {
