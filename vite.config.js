@@ -54,8 +54,8 @@ export default defineConfig({
     resolve: {
         dedupe: [
             'chartjs-adapter-date-fns',
+            'vanilla-calendar-pro',
             'd3-geo-projection',
-            'air-datepicker',
             'bootstrap-icons',
             '@floating-ui/dom',
             'd3-selection',
