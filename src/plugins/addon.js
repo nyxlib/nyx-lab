@@ -56,12 +56,25 @@ const _registerControl_func = (addonName, id, title, mode, options, component) =
 
 const _registerFunction_func = (addonName, funcName, func) => {
 
+    console.log(addonName, funcName);
+
     useConfigStore().functions[addonName].funcs[funcName] = func;
 };
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
+const _normalizeAddonName = (addonName) => {
+
+    addonName = (addonName || '').trim().replace(/-/g, '_');
+
+    return !addonName.startsWith('addon_') ? `addon_${addonName}` : addonName;
+};
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+
 const _hasAddon_func = (addonName) => {
+
+    addonName = _normalizeAddonName(addonName);
 
     return typeof(useConfigStore()?.functions[addonName]) === 'object';
 };
@@ -70,12 +83,16 @@ const _hasAddon_func = (addonName) => {
 
 const _hasFunction_func = (addonName, funcName) => {
 
+    addonName = _normalizeAddonName(addonName);
+
     return typeof(useConfigStore()?.functions[addonName]?.funcs[funcName]) === 'function';
 };
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 const _execFunction_func = (addonName, funcName, ...args) => {
+
+    addonName = _normalizeAddonName(addonName);
 
     const f = useConfigStore()?.functions[addonName]?.funcs[funcName];
 
