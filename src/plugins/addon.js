@@ -16,7 +16,18 @@ import useConfigStore from '@/stores/config';
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
+const _normalizeAddonName = (addonName) => {
+
+    addonName = (addonName || '').trim().replace(/-/g, '_');
+
+    return !addonName.startsWith('addon_') ? `addon_${addonName}` : addonName;
+};
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+
 const _registerConfPanel_func = (addonName, id, title, component) => {
+
+    addonName = _normalizeAddonName(addonName);
 
     useConfigStore().confPanels[addonName].panels.push({
         id: id.trim(),
@@ -28,6 +39,8 @@ const _registerConfPanel_func = (addonName, id, title, component) => {
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 const _registerAppPanel_func = (addonName, id, path, title, logo, component) => {
+
+    addonName = _normalizeAddonName(addonName);
 
     useConfigStore().appPanels[addonName].panels.push({
         id: id.trim(),
@@ -43,6 +56,8 @@ const _registerAppPanel_func = (addonName, id, path, title, logo, component) => 
 
 const _registerControl_func = (addonName, id, title, mode, options, component) => {
 
+    addonName = _normalizeAddonName(addonName);
+
     useConfigStore().controls[addonName].ctrls.push({
         id: id.trim(),
         title: title.trim(),
@@ -56,18 +71,9 @@ const _registerControl_func = (addonName, id, title, mode, options, component) =
 
 const _registerFunction_func = (addonName, funcName, func) => {
 
-    console.log(addonName, funcName);
+    addonName = _normalizeAddonName(addonName);
 
     useConfigStore().functions[addonName].funcs[funcName] = func;
-};
-
-/*--------------------------------------------------------------------------------------------------------------------*/
-
-const _normalizeAddonName = (addonName) => {
-
-    addonName = (addonName || '').trim().replace(/-/g, '_');
-
-    return !addonName.startsWith('addon_') ? `addon_${addonName}` : addonName;
 };
 
 /*--------------------------------------------------------------------------------------------------------------------*/
