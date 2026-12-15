@@ -38,7 +38,6 @@
         "@tauri-apps/plugin-store": "^2.5.1",
         "@tsparticles/slim": "^4.6.0",
         "@tsparticles/vue3": "^4.6.0",
-        "air-datepicker": "^3.6.0",
         "bootstrap": "^6.0.0-alpha.2",
         "bootstrap-icons": "^1.13.2",
         "chart.js": "^4.6.2",
