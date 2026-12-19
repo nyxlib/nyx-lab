@@ -200,7 +200,7 @@ const openHelp = () => {
 
                 <!-- *********************************************************************************************** -->
 
-                <vue-particles class="position-absolute top-0 start-0 w-100 h-100 z-n1" :options="particles" :id="particlesId" v-if="configStore.globals.animateHomePage && active" />
+                <vue-particles class="home-particles position-absolute top-0 start-0 w-100 h-100 z-n1" :options="particles" :id="particlesId" v-if="configStore.globals.animateHomePage && active" />
 
                 <!-- *********************************************************************************************** -->
 
@@ -311,6 +311,13 @@ const openHelp = () => {
 </template>
 
 <style scoped>
+/*--------------------------------------------------------------------------------------------------------------------*/
+
+.home-particles :deep(canvas) {
+
+    display: block;
+}
+
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 a {
