@@ -134,7 +134,7 @@ onMounted(() => {
 
     <!-- *********************************************************************************************************** -->
 
-    <div class="overflow-x-hidden overflow-y-auto h-100 w-100 p-5" v-show="!state.indexMode">
+    <div class="overflow-x-hidden overflow-y-auto h-100 w-100 p-5" v-else>
 
         <!--*********************************************************************************************************-->
 
@@ -380,7 +380,7 @@ onMounted(() => {
     <teleport to="#nyx_toolbar" v-if="state.indexMode">
 
         <button class="btn-sm btn-outline theme-primary me-0" type="button" @click="() => { state.indexMode = false; }">
-            <i class="bi bi-door-open"></i> Close addon index
+            <i class="bi bi-door-open"></i> Close Nyx Addon Index
         </button>
 
     </teleport>
