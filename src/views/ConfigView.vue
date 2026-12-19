@@ -130,15 +130,7 @@ onMounted(() => {
 
     <!-- *********************************************************************************************************** -->
 
-    <template v-if="state.indexMode">
-
-        <button class="btn-outline theme-secondary" type="button" style="position: absolute; z-index: 999; top: 58px; right: 1rem;" @click="() => { state.indexMode = false; }">
-            <i class="bi bi-door-open"></i> Close addon index
-        </button>
-
-        <iframe class="h-100 w-100" src="https://addons.nyxlib.org/" title="Nyx Addon Index" v-show="state.indexMode"></iframe>
-
-    </template>
+    <iframe class="h-100 w-100" src="https://addons.nyxlib.org/" title="Nyx Addon Index" v-if="state.indexMode"></iframe>
 
     <!-- *********************************************************************************************************** -->
 
@@ -385,7 +377,17 @@ onMounted(() => {
     <!-- BUTTONS                                                                                                     -->
     <!-- *********************************************************************************************************** -->
 
-    <teleport to="#nyx_toolbar">
+    <teleport to="#nyx_toolbar" v-if="state.indexMode">
+
+        <button class="btn-sm btn-outline theme-secondary me-0" type="button" @click="() => { state.indexMode = false; }">
+            <i class="bi bi-door-open"></i> Close addon index
+        </button>
+
+    </teleport>
+
+    <!-- *********************************************************************************************************** -->
+
+    <teleport to="#nyx_toolbar" v-else>
 
         <button class="btn-sm btn-outline theme-primary me-3" type="button" style="width: 100px;" @click="configStore.new()">
             <i class="bi bi-plus-lg"></i> New
