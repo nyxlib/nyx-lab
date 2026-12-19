@@ -1,7 +1,7 @@
 <script setup>
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-import {ref, watch, inject, reactive, computed, onMounted} from 'vue';
+import {watch, inject, reactive, computed} from 'vue';
 
 import * as marked from 'marked';
 
@@ -18,7 +18,7 @@ import CacheTable from '@/components/config/CacheTable.vue';
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 // noinspection NpmUsedModulesInstalled
-import license from '@/assets/license.md?raw';
+import licenseMD from '@/assets/license.md?raw';
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* VARIABLES                                                                                                          */
@@ -42,7 +42,11 @@ const state = reactive({
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-const licenseRef = ref(null);
+let licenseHTML = marked.marked(licenseMD)
+                        .replaceAll('<a ', '<a target="_blank" rel="noopener noreferrer" ')
+                        .replaceAll(/<h([1-6])>/g, (_, p1) => `<h${Math.min(Number.parseInt(p1, 10) + 1, 6)}>`)
+                        .replaceAll(/<\/h([1-6])>/g, (_, p1) => `</h${Math.min(Number.parseInt(p1, 10) + 1, 6)}>`)
+;
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* COMPUTED                                                                                                           */
@@ -111,19 +115,6 @@ const checkNSSConnection = () => {
 };
 
 /*--------------------------------------------------------------------------------------------------------------------*/
-/* INITIALIZATION                                                                                                     */
-/*--------------------------------------------------------------------------------------------------------------------*/
-
-onMounted(() => {
-
-    licenseRef.value.innerHTML = marked.marked(license)
-                                       .replaceAll('<a ', '<a target="_blank" rel="noopener noreferrer" ')
-                                       .replaceAll(/<h([1-6])>/g, (_, p1) => `<h${Math.min(Number.parseInt(p1, 10) + 1, 6)}>`)
-                                       .replaceAll(/<\/h([1-6])>/g, (_, p1) => `</h${Math.min(Number.parseInt(p1, 10) + 1, 6)}>`)
-    ;
-});
-
-/*--------------------------------------------------------------------------------------------------------------------*/
 </script>
 
 <template>
@@ -134,7 +125,7 @@ onMounted(() => {
 
     <!-- *********************************************************************************************************** -->
 
-    <div class="overflow-x-hidden overflow-y-auto h-100 w-100 p-5" v-show="!state.indexMode">
+    <div class="overflow-x-hidden overflow-y-auto h-100 w-100 p-5" v-else>
 
         <!--*********************************************************************************************************-->
 
@@ -260,7 +251,7 @@ onMounted(() => {
                             </div>
                             <div class="card-body">
 
-                                <div class="overflow-y-scroll" style="height: 500px;" ref="licenseRef"></div>
+                                <div class="overflow-y-scroll" style="height: 500px;" v-html="licenseHTML"></div>
 
                             </div>
                         </div>
