@@ -379,7 +379,7 @@ onMounted(() => {
 
     <teleport to="#nyx_toolbar" v-if="state.indexMode">
 
-        <button class="btn-sm btn-outline theme-secondary me-0" type="button" @click="() => { state.indexMode = false; }">
+        <button class="btn-sm btn-outline theme-primary me-0" type="button" @click="() => { state.indexMode = false; }">
             <i class="bi bi-door-open"></i> Close addon index
         </button>
 
