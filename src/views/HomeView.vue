@@ -190,7 +190,7 @@ const openHelp = () => {
     <!-- DASHBOARD                                                                                                   -->
     <!-- *********************************************************************************************************** -->
 
-    <div class="d-flex flex-column h-100 w-100 p-5">
+    <div class="d-flex flex-column h-100 w-100 p-4">
 
         <nyx-dashboard :show-devices="configStore.globals.showNyxInterfaces" @connect="connect" @disconnect="disconnect">
 
