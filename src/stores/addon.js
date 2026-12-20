@@ -329,9 +329,9 @@ const addonFunctions = (DEFAULT_GLOBALS) => ({
                 {
                     if(addon.module.stop !== undefined)
                     {
-                        if(typeof addon.stop === 'function')
+                        if(typeof addon.module.stop === 'function')
                         {
-                            addon.stop(this.addon, addon.name);
+                            addon.module.stop(this.addon, addon.name);
                         }
                         else
                         {
