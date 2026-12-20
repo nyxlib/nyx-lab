@@ -1,18 +1,4 @@
-<script setup>
-/*--------------------------------------------------------------------------------------------------------------------*/
-
-import {ref, watch, computed, reactive, onMounted, onBeforeUnmount} from 'vue';
-
-import {useNyxStore} from 'vue-nyx';
-
-import {Dialog} from 'bootstrap';
-
-/*--------------------------------------------------------------------------------------------------------------------*/
-
-import ControlOption from '@/components/dashboard/ControlOption.vue';
-
-import useConfigStore from '@/stores/config';
-
+<script>
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* CONSTANTS                                                                                                          */
 /*--------------------------------------------------------------------------------------------------------------------*/
@@ -97,6 +83,24 @@ const DEFAULTS = Object.freeze({
 });
 
 /*--------------------------------------------------------------------------------------------------------------------*/
+</script>
+
+<script setup>
+/*--------------------------------------------------------------------------------------------------------------------*/
+
+import {ref, watch, computed, reactive, onMounted, onBeforeUnmount} from 'vue';
+
+import {useNyxStore} from 'vue-nyx';
+
+import {Dialog} from 'bootstrap';
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+
+import ControlOption from '@/components/dashboard/ControlOption.vue';
+
+import useConfigStore from '@/stores/config';
+
+/*--------------------------------------------------------------------------------------------------------------------*/
 /* VARIABLES                                                                                                          */
 /*--------------------------------------------------------------------------------------------------------------------*/
 
@@ -175,35 +179,6 @@ const _controls = computed(() => Object.values(configStore.controls).flatMap((x)
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 const _options = computed(() => Object.values(configStore.controls).flatMap((x) => x.ctrls).find((x) => x.id === state.control)?.options ?? []);
-
-/*--------------------------------------------------------------------------------------------------------------------*/
-/* WATCHERS                                                                                                           */
-/*--------------------------------------------------------------------------------------------------------------------*/
-
-watch(() => props.modelValue, (value) => {
-
-    const v = value ?? DEFAULTS;
-
-    state.id = v.id ?? DEFAULTS.id;
-    state.mode = v.mode ?? DEFAULTS.mode;
-    state.commandAlign = v.commandAlign ?? COMMAND_ALIGN_TRUE;
-    state.commandDirection = v.commandDirection ?? COMMAND_DIRECTION_COL;
-    state.commandShowStatus = v.commandShowStatus ?? COMMAND_SHOW_STATUS_TRUE;
-    state.maxPoints = v.maxPoints ?? DEFAULTS.maxPoints;
-    state.control = v.control ?? DEFAULTS.control;
-    state.shadow = v.shadow ?? DEFAULTS.shadow;
-    state.title = v.title ?? DEFAULTS.title;
-    state.panel = v.panel ?? DEFAULTS.panel;
-    state.variables1 = Array.isArray(v.variables1) ? [...v.variables1] : [];
-    state.variables2 = Array.isArray(v.variables2) ? [...v.variables2] : [];
-    state.variables3 = Array.isArray(v.variables3) ? [...v.variables3] : [];
-    state.title1 = v.title1 ?? DEFAULTS.title1;
-    state.title2 = v.title2 ?? DEFAULTS.title2;
-    state.title3 = v.title3 ?? DEFAULTS.title3;
-    state.enabled = v.enabled ? {...v.enabled} : {};
-    state.options = v.options ? {...v.options} : {};
-
-}, {immediate: true});
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* FUNCTIONS                                                                                                          */
@@ -295,6 +270,35 @@ defineExpose({
     show,
     hide,
 });
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+/* WATCHERS                                                                                                           */
+/*--------------------------------------------------------------------------------------------------------------------*/
+
+watch(() => props.modelValue, (value) => {
+
+    const v = value ?? DEFAULTS;
+
+    state.id = v.id ?? DEFAULTS.id;
+    state.mode = v.mode ?? DEFAULTS.mode;
+    state.commandAlign = v.commandAlign ?? COMMAND_ALIGN_TRUE;
+    state.commandDirection = v.commandDirection ?? COMMAND_DIRECTION_COL;
+    state.commandShowStatus = v.commandShowStatus ?? COMMAND_SHOW_STATUS_TRUE;
+    state.maxPoints = v.maxPoints ?? DEFAULTS.maxPoints;
+    state.control = v.control ?? DEFAULTS.control;
+    state.shadow = v.shadow ?? DEFAULTS.shadow;
+    state.title = v.title ?? DEFAULTS.title;
+    state.panel = v.panel ?? DEFAULTS.panel;
+    state.variables1 = Array.isArray(v.variables1) ? [...v.variables1] : [];
+    state.variables2 = Array.isArray(v.variables2) ? [...v.variables2] : [];
+    state.variables3 = Array.isArray(v.variables3) ? [...v.variables3] : [];
+    state.title1 = v.title1 ?? DEFAULTS.title1;
+    state.title2 = v.title2 ?? DEFAULTS.title2;
+    state.title3 = v.title3 ?? DEFAULTS.title3;
+    state.enabled = v.enabled ? {...v.enabled} : {};
+    state.options = v.options ? {...v.options} : {};
+
+}, {immediate: true});
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* INITIALIZATION                                                                                                     */

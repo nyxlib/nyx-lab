@@ -13,6 +13,12 @@
     "workspaces": [
         "src-electron"
     ],
+    "allowScripts": {
+        "@parcel/watcher": true,
+        "@tsparticles/engine": true,
+        "electron": true,
+        "electron-winstaller": true
+    },
     "scripts": {
         "lint": "eslint",
         "app-dev": "npm i --update vue-nyx && vite --port 1234 dev",
@@ -54,7 +60,7 @@
         "sweetalert2": "^11.26.26",
         "uuid": "^14.0.3",
         "vue": "^3.5.46",
-        "vue-nyx": "github:nyxlib/nyx-vue",
+        "vue-nyx": "file:../nyx-vue",
         "vue-router": "^5.5.3",
         "vuedraggable": "^4.1.0"
     },
