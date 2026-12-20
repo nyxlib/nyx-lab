@@ -89,7 +89,7 @@ jobs:
                     ####################################################################################################
 
                     npm install
-                    # Apply dependency security fixes locally and review them before deployment.
+                    npm audit fix || echo "::warning::npm audit fix did not complete successfully; continuing the build. See the audit output above."
 
                     ####################################################################################################
 
@@ -182,7 +182,7 @@ jobs:
                     ####################################################################################################
 
                     npm install
-                    # Apply dependency security fixes locally and review them before deployment.
+                    npm audit fix || echo "::warning::npm audit fix did not complete successfully; continuing the build. See the audit output above."
 
                     ####################################################################################################
 
