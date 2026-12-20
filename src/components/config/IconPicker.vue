@@ -11,6 +11,8 @@ const MAX_RESULTS = 50;
 
 const ICON_NAMES = Object.keys(icons).sort();
 
+const FIRST_MATCHES = ICON_NAMES.slice(0, MAX_RESULTS + 1);
+
 /*--------------------------------------------------------------------------------------------------------------------*/
 </script>
 
@@ -55,24 +57,49 @@ let tooltipInstance = null;
 
 const matches = computed(() => {
 
+    /*----------------------------------------------------------------------------------------------------------------*/
+
     const query = state.query.trim().toLowerCase();
 
-    return state.active ? ICON_NAMES.filter((name) => name.includes(query)).slice(0, MAX_RESULTS + 1) : [];
+    if(!query)
+    {
+        return FIRST_MATCHES;
+    }
+
+    /*----------------------------------------------------------------------------------------------------------------*/
+
+    const result = [];
+
+    for(const name of ICON_NAMES)
+    {
+        if(name.includes(query))
+        {
+            result.push(name);
+
+            if(result.length > MAX_RESULTS)
+            {
+                break;
+            }
+        }
+    }
+
+    /*----------------------------------------------------------------------------------------------------------------*/
+
+    return result;
 });
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-const options = computed(() => matches.value.slice(0, MAX_RESULTS + 0));
+const options = computed(() => matches.value.slice(0, MAX_RESULTS));
 
 /*--------------------------------------------------------------------------------------------------------------------*/
-/* FUNCTIONS                                                                                                          */
+/* EVENTS                                                                                                             */
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 const onInput = (e) => {
 
     if(e.target.matches('input.combobox-input'))
     {
-        state.active = true;
         state.query = e.target.value;
     }
 };
@@ -87,7 +114,7 @@ const onShow = () => {
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-const onHidden = () => {
+const onHide = () => {
 
     state.active = false;
     state.query = '';
@@ -97,7 +124,7 @@ const onHidden = () => {
 /* WATCHERS                                                                                                           */
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-watch(() => matches.value.length > MAX_RESULTS, (truncated) => {
+watch(() => state.active && matches.value.length > MAX_RESULTS, (truncated) => {
 
     if(truncated) {
         tooltipInstance?.show();
@@ -117,10 +144,9 @@ onMounted(() => {
     tooltipInstance = new Tooltip(pickerEl.value.querySelector('input.combobox-input'), {
         title: `First ${MAX_RESULTS} icons. Refine your search.`,
         placement: 'left',
-        fallbackPlacements: ['left'],
+        fallbackPlacements: ['right'],
         container: 'body',
         trigger: 'manual',
-        animation: false,
     });
 });
 
@@ -129,6 +155,8 @@ onMounted(() => {
 onBeforeUnmount(() => {
 
     tooltipInstance?.dispose();
+
+    tooltipInstance = null;
 });
 
 /*--------------------------------------------------------------------------------------------------------------------*/
@@ -138,9 +166,9 @@ onBeforeUnmount(() => {
 
     <!-- *********************************************************************************************************** -->
 
-    <div ref="pickerEl" @input.capture="onInput" v-on="{'show.bs.combobox': onShow, 'hidden.bs.combobox': onHidden}">
+    <div ref="pickerEl" @input.capture="onInput" v-on="{'show.bs.combobox': onShow, 'hide.bs.combobox': onHide}">
 
-        <combobox :searchable="true" :allow-absent="true" :options="options" :model-value="props.modelValue" @update:model-value="emit('update:modelValue', $event)" />
+        <combobox :searchable="true" :allow-absent="true" no-options-text="No results found" :options="options" :model-value="props.modelValue" @update:model-value="emit('update:modelValue', $event)" />
 
     </div>
 
