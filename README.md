@@ -15,19 +15,57 @@
 Nyx Lab
 =======
 
-The `Nyx` project introduces a new protocol stack, backward-compatible with [INDI 1.7](docs/specs/INDI.pdf) (and [indiserver](http://docs.indilib.org/indiserver/)), for
-controlling astronomical hardware. It enhances INDI by supporting multiple independent nodes, each with its own embedded
-protocol stack. Nodes can communicate via an [MQTT](https://mqtt.org/) broker, a [Redis](https://redis.io/) cache (data
-streams) or directly over TCP, offering flexibility and scalability for distributed systems.
+Nyx Lab is a Vue 3 application for monitoring and controlling astronomical hardware through the Nyx protocol,
+backward-compatible with INDI. It runs in a browser, on desktop with Electron or Tauri, and on Android with Tauri.
 
-TODO
+It provides device controls, configurable dashboards, live charts and addon panels. Workspaces can be saved locally
+or imported and exported as `.nyx` files.
+
+Getting started
+===============
+
+1. Open **Config** and enter the MQTT broker's WebSocket URL and credentials.
+2. Set the optional Nyx-Stream server URL if needed, then click **Persist changes**.
+3. Return to the control panel and connect to browse devices and dashboards.
+
+Development
+===========
+
+Requires Node.js 22.12+ and npm. For the local `file:../nyx-vue` dependency, clone
+[vue-nyx](https://github.com/nyxlib/nyx-vue) alongside this repository first.
+
+```bash
+npm --prefix ../nyx-vue install
+npm install
+npm run app-dev
+```
+
+The development server runs at `http://localhost:1234/`.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Check code style |
+| `npm run app-prod` | Build the web application in `dist/` |
+| `npm run electron-start` | Build and launch Electron |
+| `npm run electron-linux` / `electron-macos` / `electron-windows` | Package Electron |
+| `npm run tauri-prod` / `tauri-android` | Build Tauri for desktop / Android |
+
+Tauri builds also require Rust and the target platform's SDKs. To regenerate `src/assets/icons.json`, run `node get-icons.js`.
+
+Code conventions
+----------------
+
+Use four-space indentation and keep the existing section separators. Order declarations as constants, variables,
+computed values, functions, watchers, then initialization. Use `<script>` for shared constants and stateless helpers;
+keep reactive state, DOM references and component instances in `<script setup>`. Register watchers after their
+callbacks are defined, and after resource creation when they depend on it.
 
 Downloading Nyx Lab
 ===================
 
-The last build can be downloaded [there](https://nyxlib.org/installing).
+The latest build can be downloaded [here](https://nyxlib.org/installing).
 
-Before using Nyx Assistant, make sure that `libfuse2` is installed:
+On Linux, AppImage builds require FUSE:
 
 ```bash
 sudo dnf install fuse-libs
