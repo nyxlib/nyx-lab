@@ -11,7 +11,33 @@ const MAX_RESULTS = 50;
 
 const ICON_NAMES = Object.keys(icons).sort();
 
-const FIRST_MATCHES = ICON_NAMES.slice(0, MAX_RESULTS + 1);
+/*--------------------------------------------------------------------------------------------------------------------*/
+/* FUNCTIONS                                                                                                          */
+/*--------------------------------------------------------------------------------------------------------------------*/
+
+const findIcons = (query) => {
+
+    let count = 0;
+
+    const options = new Array(MAX_RESULTS);
+
+    for(const name of ICON_NAMES)
+    {
+        if(name.includes(query))
+        {
+            if(count < MAX_RESULTS)
+            {
+                options[count++] = name;
+            }
+            else
+            {
+                return {options, truncated: true};
+            }
+        }
+    }
+
+    return {options, truncated: false};
+};
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 </script>
@@ -19,9 +45,9 @@ const FIRST_MATCHES = ICON_NAMES.slice(0, MAX_RESULTS + 1);
 <script setup>
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-import {ref, watch, computed, reactive, onMounted, onBeforeUnmount} from 'vue';
+import {ref, computed, shallowRef, onMounted, onUpdated, onBeforeUnmount} from 'vue';
 
-import {Tooltip} from 'bootstrap';
+import {Combobox} from 'bootstrap';
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* VARIABLES                                                                                                          */
@@ -40,100 +66,43 @@ const emit = defineEmits(['update:modelValue']);
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-const state = reactive({
-    active: false,
-    query: '',
+const state = shallowRef({
+    options: [],
+    truncated: false,
 });
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 const pickerEl = ref(null);
+const menuEl = ref(null);
 
-let tooltipInstance = null;
+let comboboxInstance = null;
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* COMPUTED                                                                                                           */
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-const matches = computed(() => {
-
-    /*----------------------------------------------------------------------------------------------------------------*/
-
-    const query = state.query.trim().toLowerCase();
-
-    if(!query)
-    {
-        return FIRST_MATCHES;
-    }
-
-    /*----------------------------------------------------------------------------------------------------------------*/
-
-    const result = [];
-
-    for(const name of ICON_NAMES)
-    {
-        if(name.includes(query))
-        {
-            result.push(name);
-
-            if(result.length > MAX_RESULTS)
-            {
-                break;
-            }
-        }
-    }
-
-    /*----------------------------------------------------------------------------------------------------------------*/
-
-    return result;
-});
-
-/*--------------------------------------------------------------------------------------------------------------------*/
-
-const options = computed(() => matches.value.slice(0, MAX_RESULTS));
+const hiddenSelection = computed(() => state.value.options.includes(props.modelValue) ? null : props.modelValue);
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* EVENTS                                                                                                             */
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-const onInput = (e) => {
+const onSearch = (value = '') => {
 
-    if(e.target.matches('input.combobox-input'))
-    {
-        state.query = e.target.value;
-    }
+    const query = typeof value === 'string' ? value.trim().toLowerCase() : '';
+
+    state.value = findIcons(query);
+
+    menuEl.value.scrollTop = 0;
 };
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-const onShow = () => {
+const onChange = (e) => {
 
-    state.active = true;
-    state.query = '';
+    emit('update:modelValue', e.value || null);
 };
-
-/*--------------------------------------------------------------------------------------------------------------------*/
-
-const onHide = () => {
-
-    state.active = false;
-    state.query = '';
-};
-
-/*--------------------------------------------------------------------------------------------------------------------*/
-/* WATCHERS                                                                                                           */
-/*--------------------------------------------------------------------------------------------------------------------*/
-
-watch(() => state.active && matches.value.length > MAX_RESULTS, (truncated) => {
-
-    if(truncated) {
-        tooltipInstance?.show();
-    }
-    else {
-        tooltipInstance?.hide();
-    }
-
-}, {flush: 'post'});
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* INITIALIZATION                                                                                                     */
@@ -141,22 +110,21 @@ watch(() => state.active && matches.value.length > MAX_RESULTS, (truncated) => {
 
 onMounted(() => {
 
-    tooltipInstance = new Tooltip(pickerEl.value.querySelector('input.combobox-input'), {
-        title: `First ${MAX_RESULTS} icons. Refine your search.`,
-        placement: 'left',
-        fallbackPlacements: ['right'],
-        container: 'body',
-        trigger: 'manual',
-    });
+    comboboxInstance = Combobox.getOrCreateInstance(pickerEl.value);
+});
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+
+onUpdated(() => {
+
+    comboboxInstance?.update();
 });
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 onBeforeUnmount(() => {
 
-    tooltipInstance?.dispose();
-
-    tooltipInstance = null;
+    comboboxInstance?.dispose();
 });
 
 /*--------------------------------------------------------------------------------------------------------------------*/
@@ -166,9 +134,43 @@ onBeforeUnmount(() => {
 
     <!-- *********************************************************************************************************** -->
 
-    <div ref="pickerEl" @input.capture="onInput" v-on="{'show.bs.combobox': onShow, 'hide.bs.combobox': onHide}">
+    <div class="form-control form-control-sm form-adorn min-w-0" v-on="{'show.bs.combobox': onSearch, 'change.bs.combobox': onChange}">
 
-        <combobox :searchable="true" :allow-absent="true" no-options-text="No results found" :options="options" :model-value="props.modelValue" @update:model-value="emit('update:modelValue', $event)" />
+        <!-- ******************************************************************************************************* -->
+
+        <button class="form-ghost combobox-toggle p-0" type="button" data-bs-toggle="combobox" data-bs-search="true" ref="pickerEl">
+            <span class="form-adorn-icon" v-html="icons[props.modelValue]" v-if="icons[props.modelValue]"></span>
+            <span class="combobox-value"></span>
+            <i class="bi bi-chevron-down combobox-caret"></i>
+        </button>
+
+        <!-- ******************************************************************************************************* -->
+
+        <div class="menu" ref="menuEl">
+
+            <div class="combobox-search" @input.capture.stop="onSearch($event.target.value)">
+                <input class="form-control form-control-sm combobox-search-input" type="search" placeholder="Search icons" autocomplete="off" />
+                <div class="small text-center" v-if="state.truncated">First {{ MAX_RESULTS }} icons. Refine your search.</div>
+            </div>
+
+            <span :class="['menu-item', 'd-none', {selected: hiddenSelection}]" :data-bs-value="hiddenSelection">{{ hiddenSelection }}</span>
+
+            <button :class="['menu-item', {'d-none': !name, selected: name === props.modelValue}]" type="button" :data-bs-value="name" v-for="(name, index) in state.options" :key="index">
+                <span class="form-adorn-icon" v-html="icons[name]"></span>
+                {{ name }}
+            </button>
+
+            <div class="combobox-no-results" v-if="!state.options[0]">No results found</div>
+
+        </div>
+
+        <!-- ******************************************************************************************************* -->
+
+        <button class="btn-sm btn-icon btn-link theme-secondary" type="button" @click="comboboxInstance.clear()" v-if="props.modelValue">
+            <i class="bi bi-x-lg"></i>
+        </button>
+
+        <!-- ******************************************************************************************************* -->
 
     </div>
 
