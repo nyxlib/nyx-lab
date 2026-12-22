@@ -170,14 +170,18 @@ onBeforeUnmount(() => {
                 <div class="small text-center" v-if="state.truncated">First {{ MAX_RESULTS }} icons. Refine your search.</div>
             </div>
 
-            <span :class="['menu-item', 'd-none', {selected: hiddenSelection}]" :data-bs-value="hiddenSelection">{{ hiddenSelection }}</span>
+            <span :class="['menu-item', 'd-none', {selected: hiddenSelection}]" :data-bs-value="hiddenSelection">
+                {{ hiddenSelection }}
+            </span>
 
             <button :class="['menu-item', {'d-none': !name, selected: name === props.modelValue}]" type="button" :data-bs-value="name" v-for="(name, index) in state.options" :key="index">
                 <span class="form-adorn form-adorn-icon" v-html="icons[name]"></span>
                 {{ name }}
             </button>
 
-            <div class="combobox-no-results" v-if="!state.options[0]">No results found</div>
+            <div class="combobox-no-results" v-if="!state.options[0]">
+                No results found
+            </div>
 
         </div>
 
