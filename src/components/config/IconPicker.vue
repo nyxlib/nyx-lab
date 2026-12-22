@@ -21,7 +21,7 @@ const findIcons = (query) => {
 
     const group = ICON_GROUPS[query.split('-')[0]];
 
-    const groups = group ? [group] : Object.values(ICON_GROUPS);
+    const groups = (group) ? [group] : Object.values(ICON_GROUPS);
 
     const matches = groups.map((names) => query ? names.filter((name) => name.includes(query)) : names);
 
