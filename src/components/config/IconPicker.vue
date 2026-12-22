@@ -9,7 +9,7 @@ import icons from '@/assets/icons.json';
 
 const MAX_RESULTS = 50;
 
-const ICON_NAMES = Object.keys(icons).sort();
+const ICON_GROUPS = Object.groupBy(Object.keys(icons).sort(), (name) => name.split('-')[0]);
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* FUNCTIONS                                                                                                          */
@@ -17,26 +17,41 @@ const ICON_NAMES = Object.keys(icons).sort();
 
 const findIcons = (query) => {
 
+    /*----------------------------------------------------------------------------------------------------------------*/
+
+    const group = ICON_GROUPS[query.split('-')[0]];
+
+    const groups = group ? [group] : Object.values(ICON_GROUPS);
+
+    const matches = groups.map((names) => query ? names.filter((name) => name.includes(query)) : names);
+
+    /*----------------------------------------------------------------------------------------------------------------*/
+
     let count = 0;
 
     const options = new Array(MAX_RESULTS);
 
-    for(const name of ICON_NAMES)
+    for(let i = 0; i <= MAX_RESULTS; i++)
     {
-        if(name.includes(query))
+        for(const names of matches)
         {
-            if(count < MAX_RESULTS)
+            if(names[i])
             {
-                options[count++] = name;
-            }
-            else
-            {
-                return {options, truncated: true};
+                if(count < MAX_RESULTS)
+                {
+                    options[count++] = names[i];
+                }
+                else
+                {
+                    return {options, truncated: true};
+                }
             }
         }
     }
 
     return {options, truncated: false};
+
+    /*----------------------------------------------------------------------------------------------------------------*/
 };
 
 /*--------------------------------------------------------------------------------------------------------------------*/
