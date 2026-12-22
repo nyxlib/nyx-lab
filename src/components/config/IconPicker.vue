@@ -76,6 +76,8 @@ const state = shallowRef({
 const pickerEl = ref(null);
 const menuEl = ref(null);
 
+/*--------------------------------------------------------------------------------------------------------------------*/
+
 let comboboxInstance = null;
 
 /*--------------------------------------------------------------------------------------------------------------------*/
@@ -134,12 +136,12 @@ onBeforeUnmount(() => {
 
     <!-- *********************************************************************************************************** -->
 
-    <div class="form-control form-control-sm form-adorn min-w-0" v-on="{'show.bs.combobox': onSearch, 'change.bs.combobox': onChange}">
+    <div class="input-group" v-on="{'show.bs.combobox': onSearch, 'change.bs.combobox': onChange}">
 
         <!-- ******************************************************************************************************* -->
 
-        <button class="form-ghost combobox-toggle p-0" type="button" data-bs-toggle="combobox" data-bs-search="true" ref="pickerEl">
-            <span class="form-adorn-icon" v-html="icons[props.modelValue]" v-if="icons[props.modelValue]"></span>
+        <button class="form-control form-control-sm combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-search="true" data-bs-strategy="fixed" ref="pickerEl">
+            <span class="form-adorn form-adorn-icon" v-html="icons[props.modelValue]" v-if="icons[props.modelValue]"></span>
             <span class="combobox-value"></span>
             <i class="bi bi-chevron-down combobox-caret"></i>
         </button>
@@ -156,7 +158,7 @@ onBeforeUnmount(() => {
             <span :class="['menu-item', 'd-none', {selected: hiddenSelection}]" :data-bs-value="hiddenSelection">{{ hiddenSelection }}</span>
 
             <button :class="['menu-item', {'d-none': !name, selected: name === props.modelValue}]" type="button" :data-bs-value="name" v-for="(name, index) in state.options" :key="index">
-                <span class="form-adorn-icon" v-html="icons[name]"></span>
+                <span class="form-adorn form-adorn-icon" v-html="icons[name]"></span>
                 {{ name }}
             </button>
 
@@ -166,7 +168,7 @@ onBeforeUnmount(() => {
 
         <!-- ******************************************************************************************************* -->
 
-        <button class="btn-sm btn-icon btn-link theme-secondary" type="button" @click="comboboxInstance.clear()" v-if="props.modelValue">
+        <button class="input-group-btn btn-sm btn-icon btn-outline theme-secondary" type="button" @click="comboboxInstance.clear()" v-if="props.modelValue">
             <i class="bi bi-x-lg"></i>
         </button>
 
