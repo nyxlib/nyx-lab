@@ -26,13 +26,12 @@ Getting started
 
 1. Open **Config** and enter the MQTT broker's WebSocket URL and credentials.
 2. Set the optional Nyx-Stream server URL if needed, then click **Persist changes**.
-3. Return to the control panel and connect to browse devices and dashboards.
+3. Return to the control panel and connect to browse devices, dashboards and sub-applications.
 
 Development
 ===========
 
-Requires Node.js 22.12+ and npm. For the local `file:../nyx-vue` dependency, clone
-[vue-nyx](https://github.com/nyxlib/nyx-vue) alongside this repository first.
+Requires Node.js 22.12+ and npm.
 
 ```bash
 npm --prefix ../nyx-vue install
@@ -51,14 +50,6 @@ The development server runs at `http://localhost:1234/`.
 | `npm run tauri-prod` / `tauri-android` | Build Tauri for desktop / Android |
 
 Tauri builds also require Rust and the target platform's SDKs. To regenerate `src/assets/icons.json`, run `node get-icons.js`.
-
-Code conventions
-----------------
-
-Use four-space indentation and keep the existing section separators. Order declarations as constants, variables,
-computed values, functions, watchers, then initialization. Use `<script>` for shared constants and stateless helpers;
-keep reactive state, DOM references and component instances in `<script setup>`. Register watchers after their
-callbacks are defined, and after resource creation when they depend on it.
 
 Downloading Nyx Lab
 ===================
