@@ -256,7 +256,7 @@ const openHelp = () => {
                         © 2024-{{ new Date().getFullYear() }} <a href="https://nyxlib.org/" target="_blank">Nyx Lab</a> — <a href="https://odier.xyz/" target="_blank">Jérôme ODIER</a>, <a href="https://lpsc.in2p3.fr/" target="_blank">LPSC</a> / <a href="https://cnrs.fr/" target="_blank">CNRS</a>.
                     </span>
 
-                    <br class="lg:d-none">
+                    <br class="lg:d-none" />
 
                     <span>
                         GIT commit: <a :href="`https://github.com/nyxlib/nyx-lab/tree/${GIT_RELEASE.gitCommit}`" target="_blank">{{ GIT_RELEASE.gitBranch }} / {{ GIT_RELEASE.gitCommit }}</a>, build date: {{ GIT_RELEASE.date?.split('T')[0] }}.
