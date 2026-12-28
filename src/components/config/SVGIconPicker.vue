@@ -145,13 +145,13 @@ onBeforeUnmount(() => {
 
     <!-- *********************************************************************************************************** -->
 
-    <div class="input-group input-group-sm" v-on="{'show.bs.combobox': onSearch, 'change.bs.combobox': onChange}">
+    <div class="position-relative" v-on="{'show.bs.combobox': onSearch, 'change.bs.combobox': onChange}">
 
         <!-- ******************************************************************************************************* -->
 
         <button class="form-control form-control-sm combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-search="true" data-bs-strategy="fixed" ref="pickerEl">
             <span class="form-adorn form-adorn-icon" v-html="icons[props.modelValue]" v-if="icons[props.modelValue]"></span>
-            <span class="combobox-value"></span>
+            <span :class="['combobox-value', {'me-7': props.modelValue}]"></span>
             <i class="bi bi-chevron-down combobox-caret"></i>
         </button>
 
@@ -181,7 +181,7 @@ onBeforeUnmount(() => {
 
         <!-- ******************************************************************************************************* -->
 
-        <button class="border rounded-end bg-body px-2" type="button" @click="comboboxInstance.clear()" v-if="props.modelValue">
+        <button class="btn-xs btn-icon btn-text theme-secondary position-absolute top-50 end-0 translate-middle-y me-8" type="button" title="Clear icon" @click="comboboxInstance.clear()" v-if="props.modelValue">
             <i class="bi bi-x-lg"></i>
         </button>
 
