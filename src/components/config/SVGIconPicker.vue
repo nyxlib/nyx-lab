@@ -60,7 +60,7 @@ const findIcons = (query) => {
 <script setup>
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-import {ref, computed, shallowRef, onMounted, onUpdated, onBeforeUnmount} from 'vue';
+import {ref, shallowRef, onMounted, onUpdated, onBeforeUnmount} from 'vue';
 
 import {Combobox} from 'bootstrap';
 
@@ -94,12 +94,6 @@ const menuEl = ref(null);
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 let comboboxInstance = null;
-
-/*--------------------------------------------------------------------------------------------------------------------*/
-/* COMPUTED                                                                                                           */
-/*--------------------------------------------------------------------------------------------------------------------*/
-
-const hiddenSelection = computed(() => state.value.options.includes(props.modelValue) ? null : props.modelValue);
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* EVENTS                                                                                                             */
@@ -151,7 +145,7 @@ onBeforeUnmount(() => {
 
     <!-- *********************************************************************************************************** -->
 
-    <div class="input-group" v-on="{'show.bs.combobox': onSearch, 'change.bs.combobox': onChange}">
+    <div class="input-group input-group-sm" v-on="{'show.bs.combobox': onSearch, 'change.bs.combobox': onChange}">
 
         <!-- ******************************************************************************************************* -->
 
@@ -170,8 +164,8 @@ onBeforeUnmount(() => {
                 <div class="small text-center" v-if="state.truncated">First {{ MAX_RESULTS }} icons. Refine your search.</div>
             </div>
 
-            <span :class="['menu-item', 'd-none', {selected: hiddenSelection}]" :data-bs-value="hiddenSelection">
-                {{ hiddenSelection }}
+            <span hidden :class="{'menu-item selected': props.modelValue && !state.options.includes(props.modelValue)}" :data-bs-value="props.modelValue">
+                {{ props.modelValue }}
             </span>
 
             <button :class="['menu-item', {'d-none': !name, selected: name === props.modelValue}]" type="button" :data-bs-value="name" v-for="(name, index) in state.options" :key="index">
@@ -187,7 +181,7 @@ onBeforeUnmount(() => {
 
         <!-- ******************************************************************************************************* -->
 
-        <button class="input-group-btn btn-sm btn-icon btn-outline theme-secondary" type="button" @click="comboboxInstance.clear()" v-if="props.modelValue">
+        <button class="border rounded-end bg-body px-2" type="button" @click="comboboxInstance.clear()" v-if="props.modelValue">
             <i class="bi bi-x-lg"></i>
         </button>
 
