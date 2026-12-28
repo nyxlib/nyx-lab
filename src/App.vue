@@ -65,20 +65,6 @@ const menuEntries = computed(() => [
 /* FUNCTIONS                                                                                                          */
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-const about = () => {
-
-    dialog.show([
-        '<h1>Nyx Lab</h1>',
-        '<br />',
-        'website: <a href="https://nyxlib.org/" target="_blank">https://nyxlib.org/</a>,',
-        'repositories: <a href="https://github.com/nyxlib/" target="_blank">https://github.com/nyxlib/</a>,',
-        '<br /><br />',
-        'author: Jérôme ODIER &lt;<a href="mailto:jerome.odier@lpsc.in2p3.fr">jerome.odier@lpsc.in2p3.fr</a>&gt;',
-    ].join('\n'), 'About', {icon: 'info', html: true});
-};
-
-/*--------------------------------------------------------------------------------------------------------------------*/
-
 const onUpdateWindow = () => {
 
     runtime.isMaximized().then((maximized) => {
@@ -244,9 +230,9 @@ onMounted(() => {
                             <i class="bi bi-gear"></i>
                         </router-link>
 
-                        <button class="btn-sm btn-outline theme-secondary me-0" type="button" @click="about()">
+                        <router-link class="btn-sm btn-outline theme-secondary me-0" to="/about">
                             <i class="bi bi-question"></i>
-                        </button>
+                        </router-link>
 
                     </div>
 
