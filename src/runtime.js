@@ -359,7 +359,7 @@ const _buildElectronRuntime = () => ({
     /* COMMAND                                                                                                        */
     /*----------------------------------------------------------------------------------------------------------------*/
 
-    exec: (cmd, args) => globalThis.__ELECTRON__.exec(cmd, args),
+    exec: (cmd, args = []) => globalThis.__ELECTRON__.exec(cmd, args),
 
     /*----------------------------------------------------------------------------------------------------------------*/
     /* GEOLOCATION                                                                                                    */
@@ -581,7 +581,7 @@ const _buildTauriRuntime = () => {
         /* COMMAND                                                                                                    */
         /*------------------------------------------------------------------------------------------------------------*/
 
-        exec: () => Promise.reject(new Error('Not supported.')),
+        exec: (cmd, args = []) => isMobile ? Promise.reject(new Error('Not supported.')) : tauriCore.invoke('exec', {cmd, args}),
 
         /*------------------------------------------------------------------------------------------------------------*/
         /* GEOLOCATION                                                                                                */

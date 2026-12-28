@@ -3,6 +3,9 @@
 mod addons;
 mod cache;
 
+#[cfg(desktop)]
+mod command;
+
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -25,6 +28,8 @@ pub fn run()
         /*------------------------------------------------------------------------------------------------------------*/
 
         .invoke_handler(tauri::generate_handler![
+            #[cfg(desktop)]
+            command::exec,
             addons::prepare_addon_file,
             addons::delete_cached_file,
             addons::delete_cached_files,

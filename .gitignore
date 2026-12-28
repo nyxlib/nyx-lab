@@ -16,7 +16,6 @@ node_modules
 
 src-tauri/gen
 src-tauri/icons
-src-tauri/binaries
 
 Cargo.lock
 package-lock.json
