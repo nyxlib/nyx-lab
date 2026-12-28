@@ -10,8 +10,8 @@ import * as uuid from 'uuid';
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-import IconPicker from '@/components/config/IconPicker.vue';
 import ConsoleModal from '@/components/config/ConsoleModal.vue';
+import SvgIconPicker from '@/components/config/SVGIconPicker.vue';
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* VARIABLES                                                                                                          */
@@ -286,7 +286,7 @@ onBeforeUnmount(() => {
                                     <input :class="['form-control', 'form-control-sm', {'text-decoration-line-through': addon.zombie}]" type="text" :disabled="addon.type === 'addon'" v-model="addon.title" />
                                 </td>
                                 <td class="text-start">
-                                    <icon-picker v-model="addon.icon" v-if="addon.type !== 'addon'" /><input class="form-control form-control-sm" type="text" disabled v-else />
+                                    <svg-icon-picker v-model="addon.icon" v-if="addon.type !== 'addon'" /><input class="form-control form-control-sm" type="text" disabled v-else />
                                 </td>
                                 <td class="text-center">
                                     <button :class="['btn-sm', {'btn-solid theme-success': !addon.zombie && addon.enabled, 'btn-outline theme-success': !addon.zombie && !addon.enabled, 'btn-solid theme-secondary': addon.zombie && addon.enabled, 'btn-outline theme-secondary': addon.zombie && !addon.enabled}]" type="button" @click="addonEnabled(addon)">Enabled</button>
