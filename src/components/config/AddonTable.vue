@@ -172,9 +172,11 @@ const showConsole = () => {
     modalEl.value.show();
 };
 
+/*--------------------------------------------------------------------------------------------------------------------*/
+
 const htmlMessageHandler = (e) => {
 
-    if(Object.prototype.toString.call(e.data) === '[object String]' && e.data.trim().startsWith('addon://'))
+    if(e.origin === 'https://addons.nyxlib.org' && Object.prototype.toString.call(e.data) === '[object String]' && e.data.trim().startsWith('addon://'))
     {
         addonAppend(e.data);
     }
