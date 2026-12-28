@@ -2,6 +2,8 @@
 
 import router from '@/router';
 
+import getRuntime from '@/runtime';
+
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 import addonDefault from '@/components/dashboard/addon/default';
@@ -10,167 +12,127 @@ import addonDefault from '@/components/dashboard/addon/default';
 /* VARIABLES                                                                                                          */
 /*--------------------------------------------------------------------------------------------------------------------*/
 
+const runtime = getRuntime();
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+
 const ADDON_DICT = new Map();
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 /* HELPERS                                                                                                            */
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-async function allSettledSequential(iterable)
+function _getAddons(addons)
 {
-    const results = [];
-
-    /*----------------------------------------------------------------------------------------------------------------*/
-
-    for(const item of iterable)
-    {
-        try
-        {
-            const value = await (typeof item === 'function' ? item() : item);
-
-            results.push({status: 'fulfilled', value: value});
-        }
-        catch(error)
-        {
-            results.push({status: 'rejected', reason: error});
-        }
-    }
-
-    /*----------------------------------------------------------------------------------------------------------------*/
-
-    return results;
+    return Object.values(addons).filter((x) => x.type === 'addon').sort((x, y) => x.rank - y.rank);
 }
 
-/*--------------------------------------------------------------------------------------------------------------------*/
-/* FUNCTIONS                                                                                                          */
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 function _load(path)
 {
     /*----------------------------------------------------------------------------------------------------------------*/
 
-    path = path.trim();
+    path = runtime.resolveAddonUrl(path.trim());
 
-    /**/ if(window['__ELECTRON__'] !== undefined) {
-        path = path.replace('addon://', 'nyx://addons/');
-    }
-    else if(window[/**/'__TAURI__'/**/] !== undefined) {
-        path = path.replace('addon://', 'http://localhost:7878/repo/');
-    }
-    else {
-        path = path.replace('addon://', 'https://addons.nyxlib.org/repo/');
+    if(ADDON_DICT.has(path))
+    {
+        return ADDON_DICT.get(path);
     }
 
     /*----------------------------------------------------------------------------------------------------------------*/
 
-    return new Promise((resolve, reject) => {
+    const promise = new Promise((resolve, reject) => {
 
         /*------------------------------------------------------------------------------------------------------------*/
 
-        if(ADDON_DICT.has(path))
-        {
-            resolve(ADDON_DICT.get(path));
+        const resolveAddon = (name, module) => {
 
-            return;
-        }
+            if(module === undefined)
+            {
+                reject(new Error('Corrupted addon'));
+            }
+            else
+            {
+                resolve({
+                    path: path,
+                    name: name,
+                    module: module,
+                    initialized: false,
+                });
+            }
+        };
 
         /*------------------------------------------------------------------------------------------------------------*/
 
         if(path.endsWith('/default/latest/'))
         {
-            const addon = {
-                path: path,
-                name: 'addon_default',
-                module: addonDefault,
-                initialized: false,
-            };
-
-            ADDON_DICT.set(path, addon);
-
-            resolve(addon);
+            resolveAddon('addon_default', addonDefault);
 
             return;
         }
 
         /*------------------------------------------------------------------------------------------------------------*/
 
-        fetch(`${path}/package.json?_=${Date.now()}`, {method: 'GET', mode: 'cors'}).catch(reject).then((response) => {
+        const prepare = (file) => runtime.prepareAddonFile(path.replace(/\/?$/, '/') + file).then((url) => `${url}?_=${Date.now()}`);
 
-            response.json().catch(reject).then((json) =>  {
+        /*------------------------------------------------------------------------------------------------------------*/
 
-                if(json.main
-                   &&
-                   json.entry
-                ) {
-                    /*------------------------------------------------------------------------------------------------*/
+        prepare('package.json').then((url) => fetch(url)).then((response) => {
 
-                    const script = document.createElement('script');
+            if(!response.ok)
+            {
+                throw new Error(`HTTP ${response.status}`);
+            }
 
-                    /*------------------------------------------------------------------------------------------------*/
+            /*--------------------------------------------------------------------------------------------------------*/
 
-                    script.addEventListener('load', () => {
+            return response.json();
 
-                        /*--------------------------------------------------------------------------------------------*/
+            /*--------------------------------------------------------------------------------------------------------*/
 
-                        const name = json.entry;
+        }).then(({main, entry}) => {
 
-                        const module = globalThis[name]?.default;
+            if(!main || !entry)
+            {
+                throw new Error('Missing metadata');
+            }
 
-                        /*--------------------------------------------------------------------------------------------*/
+            /*--------------------------------------------------------------------------------------------------------*/
 
-                        if(module !== undefined)
-                        {
-                            const addon = {
-                                path: path,
-                                name: name,
-                                module: module,
-                                initialized: false,
-                            };
+            return prepare(main).then((url) => {
 
-                            ADDON_DICT.set(path, addon);
+                const script = document.createElement('script');
 
-                            resolve(addon);
-                        }
-                        else
-                        {
-                            reject(new Error('Corrupted addon'));
-                        }
+                script.onload = () => resolveAddon(entry, globalThis[entry]?.default);
+                script.onerror = () => reject(new Error(`Failed to load addon script: ${url}`));
 
-                        /*--------------------------------------------------------------------------------------------*/
-                    });
+                script.src = url;
+                script.async = false;
 
-                    /*------------------------------------------------------------------------------------------------*/
-
-                    script.addEventListener('error', () => {
-
-                        reject(new Error('Corrupted addon'));
-                    });
-
-                    /*------------------------------------------------------------------------------------------------*/
-
-                    script.src = `${path}/${json.main}?_=${Date.now()}`;
-
-                    script.type = 'text/javascript';
-
-                    script.async = false;
-
-                    /*------------------------------------------------------------------------------------------------*/
-
-                    document.head.appendChild(script);
-
-                    /*------------------------------------------------------------------------------------------------*/
-                }
-                else
-                {
-                    reject(new Error('Missing metadata'));
-                }
+                document.head.appendChild(script);
             });
-        });
+
+            /*--------------------------------------------------------------------------------------------------------*/
+
+        }).catch(reject);
+
+        /*------------------------------------------------------------------------------------------------------------*/
     });
 
     /*----------------------------------------------------------------------------------------------------------------*/
+
+    ADDON_DICT.set(path, promise);
+
+    promise.catch(() => ADDON_DICT.delete(path));
+
+    /*----------------------------------------------------------------------------------------------------------------*/
+
+    return promise;
 }
 
+/*--------------------------------------------------------------------------------------------------------------------*/
+/* FUNCTIONS                                                                                                          */
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 const addonFunctions = (DEFAULT_GLOBALS) => ({
@@ -233,9 +195,7 @@ const addonFunctions = (DEFAULT_GLOBALS) => ({
 
     initAddons(globals)
     {
-        return allSettledSequential(
-            Object.values(globals.addons).filter((x) => x.type === 'addon').sort((x, y) => +(x.rank - y.rank)).map((addon) => this.initAddon(globals, addon))
-        );
+        return Promise.allSettled(_getAddons(globals.addons).map((descr) => this.initAddon(globals, descr)));
     },
 
     /*----------------------------------------------------------------------------------------------------------------*/
@@ -380,7 +340,7 @@ const addonFunctions = (DEFAULT_GLOBALS) => ({
     {
         /*------------------------------------------------------------------------------------------------------------*/
 
-        return allSettledSequential(Object.values(addonDescrs).filter((x) => x.type === 'addon').sort((x, y) => x.rank - y.rank).map((descr) => {
+        return Promise.allSettled(_getAddons(addonDescrs).map((descr) => {
 
             if(descr.enabled && !descr.zombie && !stopAll) {
                 return this.startAddon(descr);

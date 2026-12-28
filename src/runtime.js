@@ -1,5 +1,6 @@
 /*--------------------------------------------------------------------------------------------------------------------*/
 
+import * as tauriCore from '@tauri-apps/api/core';
 import * as tauriWindow from '@tauri-apps/api/window';
 
 /*--------------------------------------------------------------------------------------------------------------------*/
@@ -8,7 +9,6 @@ import * as tauriFS from '@tauri-apps/plugin-fs';
 import * as tauriOS from '@tauri-apps/plugin-os';
 import * as tauriHTTP from '@tauri-apps/plugin-http';
 import * as tauriShell from '@tauri-apps/plugin-shell';
-import * as tauriStore from '@tauri-apps/plugin-store';
 import * as tauriDialog from '@tauri-apps/plugin-dialog';
 import * as tauriGeolocation from '@tauri-apps/plugin-geolocation';
 import * as tauriNotification from '@tauri-apps/plugin-notification';
@@ -242,6 +242,14 @@ const _buildBrowserRuntime = () => ({
     /* ADDON CACHE                                                                                                    */
     /*----------------------------------------------------------------------------------------------------------------*/
 
+    resolveAddonUrl: (url) => url.replace(/^addon:\/\//, 'https://addons.nyxlib.org/repo/'),
+
+    /*----------------------------------------------------------------------------------------------------------------*/
+
+    prepareAddonFile: (url) => Promise.resolve(url),
+
+    /*----------------------------------------------------------------------------------------------------------------*/
+
     deleteCachedFile: () => Promise.reject(new Error('Not supported.')),
 
     /*----------------------------------------------------------------------------------------------------------------*/
@@ -371,6 +379,14 @@ const _buildElectronRuntime = () => ({
     /* ADDON CACHE                                                                                                    */
     /*----------------------------------------------------------------------------------------------------------------*/
 
+    resolveAddonUrl: (url) => url.replace(/^addon:\/\//, 'nyx://addons/'),
+
+    /*----------------------------------------------------------------------------------------------------------------*/
+
+    prepareAddonFile: (url) => Promise.resolve(url),
+
+    /*----------------------------------------------------------------------------------------------------------------*/
+
     deleteCachedFile: (pathname) => globalThis.__ELECTRON__.deleteCachedFile(pathname),
 
     /*----------------------------------------------------------------------------------------------------------------*/
@@ -393,6 +409,8 @@ const _buildTauriRuntime = () => {
     /*----------------------------------------------------------------------------------------------------------------*/
 
     const isMobile = ['android', 'ios'].includes(tauriOS.type());
+
+    const addonBaseUrl = tauriCore.convertFileSrc('', 'nyx') + 'addons/';
 
     const currentWindow = tauriWindow.getCurrentWindow();
 
@@ -583,39 +601,23 @@ const _buildTauriRuntime = () => {
         /* ADDON CACHE                                                                                                */
         /*------------------------------------------------------------------------------------------------------------*/
 
-        deleteCachedFile: (pathname) => {
-
-            return tauriStore.load('nyx-addons-store.json').then((store) => {
-
-                return store.delete(pathname);
-            });
-        },
+        resolveAddonUrl: (url) => url.replace(/^addon:\/\//, addonBaseUrl),
 
         /*------------------------------------------------------------------------------------------------------------*/
 
-        deleteCachedFiles: () => {
-
-            return tauriStore.load('nyx-addons-store.json').then((store) => {
-
-                return store.clear();
-            });
-        },
+        prepareAddonFile: (url) => url.startsWith(addonBaseUrl) ? tauriCore.invoke('prepare_addon_file', {pathname: url.substring(addonBaseUrl.length)}).then(() => url) : Promise.resolve(url),
 
         /*------------------------------------------------------------------------------------------------------------*/
 
-        listCachedFiles: () => {
+        deleteCachedFile: (pathname) => tauriCore.invoke('delete_cached_file', {pathname}),
 
-            return tauriStore.load('nyx-addons-store.json').then((store) => {
+        /*------------------------------------------------------------------------------------------------------------*/
 
-                return store.keys().then((keys) => {
+        deleteCachedFiles: () => tauriCore.invoke('delete_cached_files'),
 
-                    return keys.map((key) => ({
-                        path: key,
-                        size: 0x0,
-                    }));
-                });
-            });
-        },
+        /*------------------------------------------------------------------------------------------------------------*/
+
+        listCachedFiles: () => tauriCore.invoke('list_cached_files'),
 
         /*------------------------------------------------------------------------------------------------------------*/
     };
