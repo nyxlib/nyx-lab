@@ -11,11 +11,6 @@
         "iOS",
         "windows"
     ],
-    "remote": {
-        "urls": [
-            "https://addons.nyxlib.org/"
-        ]
-    },
     "permissions": [
         "core:event:allow-emit-to",
         "core:event:allow-listen",
@@ -62,13 +57,6 @@
                 }
             ]
         },
-        "shell:allow-open",
-        "store:allow-load",
-        "store:allow-keys",
-        "store:allow-has",
-        "store:allow-get",
-        "store:allow-set",
-        "store:allow-delete",
-        "store:allow-clear"
+        "shell:allow-open"
     ]
 }
