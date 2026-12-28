@@ -27,11 +27,10 @@
         "electron-macos": "npm i --update vue-nyx && vite build && cd src-electron && npm run electron-make-macos",
         "electron-linux": "npm i --update vue-nyx && vite build && cd src-electron && npm run electron-make-linux",
         "electron-windows": "npm i --update vue-nyx && vite build && cd src-electron && npm run electron-make-windows",
-        "tauri": "tauri",
         "tauri-dev": "tauri dev",
         "tauri-prod": "tauri build",
         "tauri-android": "tauri android build --target armv7 aarch64",
-        "tauri-android-deploy": "adb install ./src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk",
+        "tauri-android-device-deploy": "node src-tauri/deploy-device.js",
         "tauri-android-emulator-deploy": "node src-tauri/deploy-emulator.js"
     },
     "dependencies": {
