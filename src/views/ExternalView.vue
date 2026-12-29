@@ -30,7 +30,7 @@ const title = route.params.id in configStore.globals.addons ? configStore.global
 
     <!-- *********************************************************************************************************** -->
 
-    <iframe class="h-100 w-100" :src="url" :title="title"></iframe>
+    <iframe class="h-100 w-100" :src="url" :title="title" referrerpolicy="no-referrer"></iframe>
 
     <!-- *********************************************************************************************************** -->
 
