@@ -105,6 +105,8 @@ watch(() => configStore.globals.askMQTTPassword, (ask) => {
 <template>
 
     <!-- *********************************************************************************************************** -->
+    <!-- CONFIGURATION                                                                                               -->
+    <!-- *********************************************************************************************************** -->
 
     <iframe class="h-100 w-100" src="https://addons.nyxlib.org/" title="Nyx Addon Index" v-if="state.indexMode"></iframe>
 
