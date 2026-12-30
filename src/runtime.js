@@ -87,12 +87,9 @@ const _buildBrowserRuntime = () => ({
 
     /*----------------------------------------------------------------------------------------------------------------*/
 
-    notifySend: (title, body) => {
-
-        new Notification(title, {
-            body: body
-        });
-    },
+    notifySend: (title, body) => new Notification(title, {
+        body: body
+    }),
 
     /*----------------------------------------------------------------------------------------------------------------*/
     /* DIALOG                                                                                                         */
@@ -315,15 +312,17 @@ const _buildElectronRuntime = () => ({
     /* NOTIFICATION                                                                                                   */
     /*----------------------------------------------------------------------------------------------------------------*/
 
-    notifyIsPermissionGranted: () => _buildBrowserRuntime().notifyIsPermissionGranted(),
+    notifyIsPermissionGranted: () => Promise.resolve(Notification.permission === 'granted'),
 
     /*----------------------------------------------------------------------------------------------------------------*/
 
-    notifyRequestPermission: () => _buildBrowserRuntime().notifyRequestPermission(),
+    notifyRequestPermission: () => Notification.requestPermission(),
 
     /*----------------------------------------------------------------------------------------------------------------*/
 
-    notifySend: (title, body) => _buildBrowserRuntime().notifySend(title, body),
+    notifySend: (title, body) => new Notification(title, {
+        body: body
+    }),
 
     /*----------------------------------------------------------------------------------------------------------------*/
     /* DIALOG                                                                                                         */
@@ -353,7 +352,7 @@ const _buildElectronRuntime = () => ({
 
     /*----------------------------------------------------------------------------------------------------------------*/
 
-    fetch: (url, options) => _buildBrowserRuntime().fetch(url, options),
+    fetch: (url, options) => globalThis.fetch(url, options),
 
     /*----------------------------------------------------------------------------------------------------------------*/
     /* COMMAND                                                                                                        */
@@ -365,15 +364,46 @@ const _buildElectronRuntime = () => ({
     /* GEOLOCATION                                                                                                    */
     /*----------------------------------------------------------------------------------------------------------------*/
 
-    geolocCheckPermissions: () => Promise.reject(new Error('Not supported.')),
+    geolocCheckPermissions: () => Promise.resolve({location: 'prompt'}),
 
     /*----------------------------------------------------------------------------------------------------------------*/
 
-    geolocRequestPermissions: () => Promise.reject(new Error('Not supported.')),
+    geolocRequestPermissions: async () => ({
+        location: globalThis.confirm('Allow GeoJS to estimate your location from your public IP address?') ? 'granted' : 'denied'
+    }),
 
     /*----------------------------------------------------------------------------------------------------------------*/
 
-    getCurrentPosition: () => Promise.reject(new Error('Not supported.')),
+    getCurrentPosition: async (options = {}) => {
+
+        const signal = AbortSignal.timeout(options.timeout ?? 30000);
+
+        const data = await globalThis.fetch('https://get.geojs.io/v1/ip/geo.json', {signal})
+                                     .then((response) => response.ok ? response.json() : null)
+                                     .catch(() => null)
+        ;
+
+        const latitude = parseFloat(data?.latitude);
+        const longitude = parseFloat(data?.longitude);
+
+        if(!(Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180))
+        {
+            throw {code: signal.aborted ? 3 : 2, POSITION_UNAVAILABLE: 2, TIMEOUT: 3};
+        }
+
+        return {
+            timestamp: Date.now(),
+            coords: {
+                latitude: latitude,
+                longitude: longitude,
+                accuracy: data.accuracy == null ? null : data.accuracy * 1000,
+                altitude: null,
+                altitudeAccuracy: null,
+                heading: null,
+                speed: null,
+            },
+        };
+    },
 
     /*----------------------------------------------------------------------------------------------------------------*/
     /* ADDON CACHE                                                                                                    */
@@ -591,7 +621,7 @@ const _buildTauriRuntime = () => {
 
         /*------------------------------------------------------------------------------------------------------------*/
 
-        geolocRequestPermission: (permissions) => tauriGeolocation.requestPermissions(permissions),
+        geolocRequestPermissions: (permissions) => tauriGeolocation.requestPermissions(permissions),
 
         /*------------------------------------------------------------------------------------------------------------*/
 
