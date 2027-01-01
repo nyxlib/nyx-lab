@@ -4,6 +4,8 @@ import * as Vue from 'vue';
 
 import * as VueRouter from 'vue-router';
 
+import * as Pinia from 'pinia';
+
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 import Particles from '@tsparticles/vue3';
@@ -30,6 +32,7 @@ import addon from '@/plugins/addon';
 
 globalThis.__NYX_VUE__        = Vue      ;
 globalThis.__NYX_VUE_ROUTER__ = VueRouter;
+globalThis.__NYX_PINIA__      = Pinia    ;
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
