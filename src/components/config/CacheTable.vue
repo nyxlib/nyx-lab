@@ -161,13 +161,12 @@ onMounted(getFilenames);
 
             <!-- *************************************************************************************************** -->
 
-            <div class="input-group mb-3">
-                <span class="input-group-text">
+            <label class="form-control form-adorn mb-3">
+                <div class="form-adorn-icon">
                     <i class="bi bi-funnel"></i>
-                    Filter
-                </span>
-                <input class="form-control" type="text" v-model="filter" />
-            </div>
+                </div>
+                <input class="form-ghost" type="search" placeholder="Filter..." v-model="filter" />
+            </label>
 
             <!-- *************************************************************************************************** -->
 
